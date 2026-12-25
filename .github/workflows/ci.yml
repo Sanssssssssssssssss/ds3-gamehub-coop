@@ -1,0 +1,40 @@
+name: Windows CI
+on:
+  push:
+    branches: [main, mod/gamehub]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Compile the x64 launcher and ASI
+        shell: pwsh
+        run: |
+          $vs = & (Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Microsoft Visual Studio\Installer\vswhere.exe') -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
+          Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64 -no_logo'
+          .\src\Build.ps1
+      - name: Pair synthetic fixtures in PowerShell 7
+        shell: pwsh
+        run: .\tests\Offline.ps1
+      - name: Pair synthetic fixtures in Windows PowerShell 5.1
+        shell: powershell
+        run: .\tests\Offline.ps1
+      - name: Package the allowlisted files
+        shell: pwsh
+        run: .\tools\Package.ps1
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Windows-x64
+          path: dist/
+          if-no-files-found: error

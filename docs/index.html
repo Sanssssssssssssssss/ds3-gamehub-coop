@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DS3 GameHub Co-op | A two-player setup guide for Android and Windows, over a local network or Tailscale.">
+<meta name="color-scheme" content="dark light">
+<title>DS3 GameHub Co-op · 双端操作卡</title>
+<link rel="stylesheet" href="./site.css">
+<script src="./site.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./index.html"><svg width="38" height="28" viewBox="0 0 42 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 20Q21 0 40 20M2 24h7q12-19 24 0h7"/><path fill="currentColor" d="m21 2 3 5-3 5-3-5z"/></svg>DS3 GameHub Co-op</a>
+  <nav><a href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop">GitHub ↗</a><button id="lang" type="button">English</button></nav>
+</header>
+<main>
+  <div class="cover"><img src="./assets/bridge.webp" alt="两名旅人在手机和电脑之间的石桥上会合" width="2172" height="724"></div>
+  <section class="intro">
+    <div>
+      <span class="edition">DS3 1.15.2 <i></i> SEAMLESS 0.1.1</span>
+      <h1 data-en="Meet at the first bonfire">在第一个篝火会合</h1>
+      <p data-en="Host on an Android phone. Join from Windows. Both devices run the game locally.">手机开房，电脑加入。两端各自运行游戏，通过局域网或 Tailscale 连接。</p>
+    </div>
+    <div class="actions">
+      <a class="download" href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/DS3-GameHub-Coop-win-x64.zip"><span data-en="Download the Windows kit">下载 Windows 工具包</span><span aria-hidden="true">↓</span></a>
+      <a data-en="Dependencies &amp; setup ↗" data-href-en="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/SETUP.en.md" href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/SETUP.md">依赖下载与安装指南 ↗</a>
+    </div>
+  </section>
+  <section class="setup">
+    <div class="side"><span class="num">01</span><h2 data-en="Create a pair">生成配置</h2></div>
+    <div class="detail">
+      <p data-en="Reach the game title on each device first. Back up both installations. Extract the four dependencies into separate folders under parts, then open PowerShell in the kit directory.">两端先进入普通标题，再退出并备份。将四组依赖分别解压到 parts 的子目录，在工具目录打开 PowerShell。</p>
+      <div class="cmd"><pre><code id="command">.\Prepare.ps1 -CheckOnly
+.\Prepare.ps1</code></pre><button type="button" id="copy" data-en="Copy">复制命令</button></div>
+      <span id="feedback" role="status"></span>
+      <p class="note" data-en="Enter the PC address first, then the phone's. Add -BothDlc to the second command if both players own and have installed both expansions.">先填电脑地址，后填手机地址。双方都拥有并安装了两部 DLC 时，第二条命令加 -BothDlc。</p>
+    </div>
+  </section>
+  <section class="setup">
+    <div class="side"><span class="num">02</span><h2 data-en="Start the game">启动游戏</h2></div>
+    <div class="detail">
+      <div class="tabs" role="group" aria-label="Device">
+        <button type="button" data-panel="phone" aria-controls="phone" aria-pressed="true" data-en="Phone · Host">手机 · 房主</button>
+        <button type="button" data-panel="pc" aria-controls="pc" aria-pressed="false" data-en="PC · Join">电脑 · 队友</button>
+      </div>
+      <div id="phone" class="device">
+        <p><code>Phone/Game/</code> <span data-en="→ Copy its contents next to DarkSoulsIII.exe on the phone.">→ 将里面的文件复制到手机的 DarkSoulsIII.exe 旁。</span></p>
+        <p data-en="In the same GameHub container, prefer Native for dinput and dinput8. Select ds3sc_launcher.exe. Leave arguments blank.">沿用盖世容器，dinput 和 dinput8 设为优先原装。选择 ds3sc_launcher.exe，参数留空。</p>
+        <div class="pendant"><b aria-hidden="true"></b><strong data-en="Purple crystal pendant · Host">紫色结晶吊坠 · 开房</strong><code>.m58</code></div>
+      </div>
+      <div id="pc" class="device" hidden>
+        <p><code>PC/Game/</code> <span data-en="→ Copy its contents next to DarkSoulsIII.exe in the PC game copy.">→ 将里面的文件复制到电脑副本的 DarkSoulsIII.exe 旁。</span></p>
+        <p data-en="Keep Steam online. Use ds3sc_launcher.exe from the PC folder. The phone launcher has the same filename.">保持 Steam 在线。使用电脑自己那份 ds3sc_launcher.exe，注意两端启动器同名。</p>
+        <div class="pendant"><b aria-hidden="true"></b><strong data-en="Grey stone pendant · Join">灰色石质吊坠 · 加入</strong><code>.u25</code></div>
+      </div>
+      <p class="note" data-en="Check for Seamless Co-op v0.1.1 on both title screens. Rest at the first bonfire to receive the pendants.">两端标题都应显示 Seamless Co-op v0.1.1。新角色先在第一个篝火休息，领到吊坠再使用。</p>
+    </div>
+  </section>
+  <section class="setup">
+    <div class="side"><span class="num">03</span><h2 data-en="Meet and save">会合与保存</h2></div>
+    <div class="detail">
+      <p data-en="Meet in the same area and watch each other move. To leave, use the rusted pendant, then save and quit from the game menu.">到同一区域，确认两边都能看到对方走动。离开时用锈蚀吊坠断开，再从游戏菜单保存并退出。</p>
+      <p class="note" data-en="Keep the generated profiles private. Reuse the same launchers and container next time to keep your progress.">保存好生成的私人配置。下次使用原入口和原容器，继续已有的角色进度。</p>
+      <a class="help" data-en="Can't see your teammate? Troubleshoot ↗" data-href-en="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/TROUBLESHOOTING.md#english" href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/TROUBLESHOOTING.md">搜不到队友？查看排查步骤 ↗</a>
+    </div>
+  </section>
+</main>
+<footer><span data-en="Independent community project">社区独立适配项目</span><a href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases">Releases</a><a href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/VERIFICATION.md" data-href-en="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/VERIFICATION.md#english" data-en="Device reports">实测范围</a><a href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/THIRD_PARTY.md" data-en="Credits">项目来源</a></footer>
+</body>
+</html>

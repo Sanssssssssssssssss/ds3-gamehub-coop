@@ -1,0 +1,26 @@
+[首页](../README.md) · [English](#english)
+
+# 测试范围
+
+| 环境 | 验证到哪一步 |
+| --- | --- |
+| 原始适配器，OPPO Find N2 开房 | 电脑加入灰烬墓地，两人同场，玩家确认同步。之后有一次 Vulkan 设备丢失。 |
+| 原始适配器，Xiaomi 17 Pro Max 开房 | 双端进入同一房间，成员数为 2。另一次异地测试中途中断，原因未定。 |
+| v0.1.0，Windows x64 | 使用本地依赖重新生成两端文件。双 DLC 配置和实测清单的 37 个固定文件中，35 个哈希一致。其余两个是本次重编的手机启动器和 ASI。 |
+| 自动化测试 | PowerShell 5.1 和 7，合成依赖，验证配对、追加手机、拒绝错误文件与启动前检查。 |
+
+新版尚未重做手机实机联机。基础版和英文回退只通过离线检查。三人同场和长时间稳定性仍待验证。
+
+<a id="english"></a>
+# Test scope
+
+[English README](../README.en.md)
+
+| Environment | Evidence |
+| --- | --- |
+| Original adapter, OPPO Find N2 hosting | Both players met in the Cemetery of Ash and confirmed sync. A later launch hit a Vulkan device loss. |
+| Original adapter, Xiaomi 17 Pro Max hosting | Both clients joined one lobby with two members. A remote session also disconnected for an undetermined reason. |
+| v0.1.0, Windows x64 | The two-expansion profile produced 35 matching hashes out of 37 fixed files compared with the earlier setup. The rebuilt launcher and ASI account for the two changes. |
+| Automated tests | Windows PowerShell 5.1 and PowerShell 7 use synthetic dependencies for pairing, adding a phone, failure cases and launcher preflight. |
+
+We have yet to repeat a live phone session on the new build. Base-game and English fallback checks were offline only. Three-player sync and sustained play remain unverified.
