@@ -18,7 +18,7 @@ $items=@(
     'src/Desktop/App.cs','src/Desktop/Components.cs','src/Desktop/Pair.cs','src/Desktop/GameCopy.cs',
     'src/Desktop/Main.xaml','src/Desktop/Build.ps1','tests/Desktop.ps1','DS3Coop.exe',
     'docs/SETUP.md','docs/SETUP.en.md','docs/TROUBLESHOOTING.md','docs/VERIFICATION.md',
-    'docs/assets/bridge.webp','docs/assets/setup-zh.png','docs/assets/setup-en.png','docs/assets/title.svg',
+    'docs/assets/setup-zh.png','docs/assets/setup-en.png',
     'docs/index.html','docs/site.css','docs/site.js'
 )
 . (Join-Path $root 'tools/Kit.ps1')

@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.2.1](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/tag/v0.2.1)
+
+升级时把新版 `DS3Coop.exe` 放到原来的配对目录旁即可。两端正在使用的启动器可继续用。
+
+1. 打开工具先显示已有配对。生成新身份和密码前会提示确认。
+2. 选错无缝 ZIP 时提示重选。混填局域网与 Tailscale 地址时提醒核对。
+3. 发送前核对 `Phone.zip`、两端组件和 DLC 配置。完整工具包的 `Test-Pair.ps1` 支持 `-RequireArchive`。
+
+Place the updated utility beside the existing pair folders. Keep your installed launchers.
+
+1. The app opens an existing pair first and asks before assigning new identities.
+2. A wrong mod ZIP stops setup even when an older copy is present. Mixing LAN and Tailscale addresses triggers a warning.
+3. Check `Phone.zip`, components and DLC settings before sharing. Use `Test-Pair.ps1 -RequireArchive` when checking a desktop pair from PowerShell.
+
 ## [0.2.0](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/tag/v0.2.0)
 
 [下载 DS3Coop.exe / Download for Windows](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/download/v0.2.0/DS3Coop.exe)

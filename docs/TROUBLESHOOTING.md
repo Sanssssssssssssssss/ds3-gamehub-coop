@@ -11,6 +11,20 @@
 | 地址无效 | 填两个不同的内网 IPv4。去掉端口、斜杠和空格。检查电脑地址是否取自正确的网卡 |
 | 复制失败 | 退出游戏。选择原安装的 `DarkSoulsIII.exe`，把工具移到有足够空间的 NTFS 或 exFAT 盘。已有独立副本时留空游戏路径 |
 
+<a id="archive"></a>
+## 「定位 Phone.zip」变灰了
+
+打开工具看当前的 `Pair-…` 路径。选错组就从下拉框切回上次的目录。按窗口里的提示处理，再点「检查手机包和配置」。
+
+| 提示 | 处理方法 |
+| --- | --- |
+| `Phone.zip` 缺失或内容不同 | 先找回这次配对时私发的原包，放回 `Pair-…`。如仍报错，从同一份备份恢复 `Phone\Game` |
+| 文件缺失或被改动 | 按提示中的相对路径从备份恢复。两个 `ds3sc_launcher.exe` 不能互换 |
+| `DLC.txt` 或 `depots.txt` 有误 | 确认双方使用相同的基础版或双 DLC 配置。恢复同一组备份中的两个文件 |
+| 一边是局域网，另一边是 Tailscale | 两台设备都在同一局域网时填内网地址。异地时从各自的 Tailscale 客户端复制 IPv4 |
+
+原来的两台设备还能一起玩时，继续用原来的启动器即可。不要为找回一个压缩包重新配对。
+
 <a id="title"></a>
 ## 手机黑屏或只有原版标题
 
@@ -50,6 +64,14 @@
 | Loader, Bridge or Goldberg download failed | Follow [offline setup](SETUP.en.md#offline) for the named component. Remove corrupt archives from `parts` before retrying. |
 | Address error | Enter two different private IPv4 addresses without ports. Check the detected PC network. |
 | Copy failed | Quit the game. Select the original executable and use an NTFS or exFAT drive with enough space. Leave the game field blank if you already have a separate copy. |
+
+## Show Phone.zip is disabled
+
+Select the original `Pair-…` folder. Restore the exact archive you shared with your friend. If it still differs, restore `Phone\Game` from the same backup. For a changed file, restore the path shown in the app. The PC and Android launchers have the same filename and different contents.
+
+For a DLC mismatch, check that both players use the base game or both expansions. Restore `DLC.txt` and `depots.txt` together. For a network warning, use either two LAN addresses or two Tailscale addresses.
+
+Click **Check files** again. If both devices still work, keep using the original launchers. Creating a new pair changes both identities.
 
 ## Black screen or vanilla title
 

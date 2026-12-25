@@ -8,7 +8,7 @@ One person prepares both players' files on Windows. If your friend already sent 
 
 Check that both licensed copies reach the original title screen with App Ver. **1.15.2** and Regulation Ver. **1.35**. Quit both games and back up the game directories and saves. Keep the GameHub container that already works on the phone.
 
-Use the LAN IPv4 of each device at home. For remote play, make sure both devices can see each other in [Tailscale](https://tailscale.com/download) and use their Tailscale addresses. Enter four numbers separated by dots, without the port. Check the suggested PC address if you have more than one network.
+Use the LAN IPv4 of each device at home. For remote play, make sure both devices can see each other in [Tailscale](https://tailscale.com/download) and use their Tailscale addresses. Enter four numbers separated by dots, without the port. Check the suggested PC address if you have more than one network. If the app detects a mix of LAN and Tailscale addresses, check that you picked the right network on both devices.
 
 ## Create a pair
 
@@ -25,7 +25,7 @@ Use the LAN IPv4 of each device at home. For remote play, make sure both devices
 
 ![Windows setup with example LAN addresses and no game copy selected](assets/setup-en.png)
 
-Click **Show Phone.zip**. Send that archive privately to the phone player. It contains the room password, phone identity and PC address. Keep it out of public uploads and bug reports.
+The app checks every file in `Phone.zip` against `Phone\Game`. Click **Show Phone.zip**. Send that archive privately to the phone player. It contains the room password, phone identity and PC address. Keep it out of public uploads and bug reports.
 
 ```text
 Pair-…/
@@ -78,6 +78,8 @@ Guest progress sync is on. Invasions are off. Use the **Rusted Pendant** to disc
 <a id="offline"></a>
 ## Offline setup
 
+If you selected a ZIP, the app checks it first. Select the correct archive or reopen the app with the ZIP field empty to use only the files in `parts`.
+
 Click **Open parts** and supply the component named in the error. Leave downloads on for the rest. For a fully offline run, supply all four groups and uncheck downloads.
 
 | Name | Get | Put under `parts` |
@@ -92,7 +94,9 @@ You can extract each project to a separate folder. Bridge and Goldberg both incl
 <a id="add-phone"></a>
 ## Existing pairs
 
-**Continue playing.** Click **Previous pair** to find your files. Keep your current launchers and identities if you used an older release. Creating a new pair assigns new identities and a new password.
+**Continue playing.** Keep using the original launchers. Put the updated `DS3Coop.exe` next to your `Pair-…` folders. The app opens the newest pair. If you have several, select the folder you played with. Click **New pair** only if you want new player IDs and a new password.
+
+**Check files.** The app reads the files in the selected pair on your PC. You still need to check the extraction path on Android and join a session in game. If **Show Phone.zip** is disabled, [check the error](TROUBLESHOOTING.md#english), restore the original files and click **Check files** again.
 
 **Change an address.** Quit the game. Back up `steam_settings\custom_broadcasts.txt`. If the phone address changed, update the PC file. If the PC address changed, update the phone file. Keep one peer per line and leave both identities and the password alone.
 

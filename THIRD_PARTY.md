@@ -14,4 +14,4 @@ The app embeds our launcher, ASI adapter, templates and manifest. Supply the gam
 | [me3 discussion](https://github.com/garyttierney/me3/discussions/118) | Reference for the extension initialization contract. |
 | [Tailscale](https://tailscale.com/download) | Optional connectivity between private networks. |
 
-The names of the game and of the third-party tools identify compatibility. The bridge illustration was generated for this project. Setup screenshots show the actual Windows interface with example addresses.
+The names of the game and of the third-party tools identify compatibility. Setup screenshots show the actual Windows interface with example addresses.

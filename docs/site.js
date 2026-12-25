@@ -8,6 +8,7 @@ for (const item of items) {
   if (item.dataset.hrefEn) item.dataset.hrefZh = item.href
 }
 function render() {
+  clearTimeout(timer)
   $('#pcIntro').hidden = role !== 'pc'
   $('#phoneIntro').hidden = role !== 'phone'
   document.documentElement.lang = english ? 'en' : 'zh-CN'
@@ -61,7 +62,8 @@ function zoom() {
   $('#preview').alt = $('#screen').alt
   $('#viewer').showModal()
 }
-$('#zoom').onclick = zoom
+if ($('#viewer').showModal) $('#zoom').onclick = zoom
+else $('#zoom').hidden = true
 $('#screenLink').onclick = event => {
   if ($('#viewer').showModal) { event.preventDefault(); zoom() }
 }

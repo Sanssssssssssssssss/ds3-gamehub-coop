@@ -1,159 +1,148 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Set up Dark Souls III Seamless Co-op for Windows and Android GameHub. 在盖世游戏开房，电脑加入。">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#10181b">
-<title>DS3 GameHub Co-op · 安装指南</title>
-<link rel="stylesheet" href="./site.css">
-<script src="./site.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DS3 GameHub Co-op · 安装指南</title>
+  <meta name="description" content="《黑暗之魂 3》无缝联机安装说明。通过盖世游戏在 Android 开房，从 Windows 加入。">
+  <link rel="stylesheet" href="./site.css">
+  <script src="./site.js" defer></script>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <a class="brand" href="./index.html">
-      <svg aria-hidden="true" width="34" height="40" viewBox="0 0 36 42" stroke="currentColor" fill="none">
-        <circle cx="18" cy="21" r="15"/><path d="M18 1 27 21 18 41 9 21Z M1 21 18 16 35 21 18 26Z"/>
-        <path d="M18 15 21 21 18 27 15 21Z" fill="currentColor"/>
-      </svg>DS3 GameHub Co-op
-    </a>
-    <nav>
-      <a class="wide" href="#play" data-en="Setup">安装</a>
-      <a class="wide" href="#help" data-en="Troubleshooting">常见问题</a>
-      <a href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop">GitHub ↗</a>
-      <button id="lang" type="button">English</button>
-    </nav>
-  </div>
-</header>
-<main>
-  <section class="hero">
-    <div class="art"><img src="./assets/bridge.webp" width="2172" height="724" alt=""></div>
-    <div class="wrap">
-      <p class="edition">DARK SOULS III <i></i> 1.15.2</p>
-      <h1 data-en="GameHub co-op guide">无缝联机安装指南</h1>
-      <div id="pcIntro">
-      <p class="description" data-en="Host on Android with GameHub. Join from a Windows PC over a LAN or Tailscale.">用盖世游戏在安卓手机上开房。电脑通过局域网或 Tailscale 加入。</p>
-      <div class="downloads">
-        <a class="download" href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/DS3Coop.exe">
-          <svg width="18" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 1v11m-5-5 5 5 5-5M2 13v4h14v-4"/></svg>
-          <span data-en="Download DS3Coop.exe">下载 DS3Coop.exe</span>
-        </a>
-        <a href="https://www.nexusmods.com/darksouls3/mods/1895?tab=files" data-en="Get Seamless Co-op 0.1.1 ↗">无缝联机 0.1.1 ↗</a>
-      </div>
-      <div class="version">Windows x64 <span>·</span> v0.2.0 <span>·</span>
-        <a href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/SHA256SUMS">SHA-256</a>
-      </div>
-      </div>
-      <div id="phoneIntro" hidden>
-        <p class="description" data-en="Ask the Windows player for Phone.zip. Keep your existing GameHub container.">请电脑玩家把 Phone.zip 私发给你，沿用手机上原来能进游戏的盖世容器。</p>
-        <div class="downloads">
-          <a class="download" href="#play" data-en="Set up GameHub ↓">查看手机设置 ↓</a>
-          <a href="#help" data-en="Troubleshooting">常见问题</a>
-        </div>
-        <div class="version">Android <span>·</span> GameHub <span>·</span> Seamless Co-op 0.1.1</div>
-      </div>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="./index.html">
+        <svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M14 17H2V3h20v3M10 17v4M5 21h9"/>
+          <rect x="17" y="8" width="9" height="14" rx="1.5"/><path d="M20 19h3"/>
+        </svg>DS3 GameHub Co-op
+      </a>
+      <nav>
+        <a class="wide" href="#help" data-en="Troubleshooting">常见问题</a>
+        <a href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop" lang="en">GitHub</a>
+        <button id="lang" type="button">English</button>
+      </nav>
     </div>
-  </section>
-  <section class="wrap" id="play">
+  </header>
+  <main class="wrap" id="play">
+    <noscript><a href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/SETUP.md">安装说明</a> · <a href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/SETUP.en.md">Setup guide</a></noscript>
     <div class="picker">
-      <div class="switcher" role="group" aria-label="Device">
-        <button type="button" data-panel="pc" aria-pressed="true" aria-controls="pc">
-          <svg aria-hidden="true" width="22" height="21" viewBox="0 0 22 21" stroke="currentColor" stroke-width="1.5" fill="none"><rect x="1" y="2" width="20" height="13" rx="1"/><path d="M11 15V19 M5 19H17"/></svg>
-          <span data-en="Windows">电脑端</span>
-        </button>
-        <button type="button" data-panel="phone" aria-pressed="false" aria-controls="phone">
-          <svg aria-hidden="true" width="16" height="22" viewBox="0 0 16 22" stroke="currentColor" stroke-width="1.5" fill="none"><rect x="2" y="1" width="12" height="20" rx="2"/><path d="M6 18H10"/></svg>
-          <span data-en="Android">手机端</span>
-        </button>
-      </div>
-      <button type="button" class="copy" id="share" data-en="Copy Android guide link">复制手机教程链接</button>
+      <button data-panel="pc" aria-controls="pc" aria-pressed="true" data-en="Windows">电脑端</button>
+      <button data-panel="phone" aria-controls="phone" aria-pressed="false" data-en="Android">手机端</button>
+      <span class="wide">Dark Souls III &nbsp; 1.15.2 &nbsp; / &nbsp; 1.35</span>
     </div>
-    <div class="device" id="pc">
-      <div>
-        <h2 data-en="Create the pair on Windows">在电脑上配对</h2>
-        <p data-en="Start both licensed games once. Look for App Ver. 1.15.2 and Regulation Ver. 1.35. Quit and back up your saves.">两端先启动各自的原版游戏，确认标题左上角为 1.15.2、规则 1.35，再退出并备份存档。</p>
-        <ol>
-          <li><h3 data-en="Select the Seamless ZIP">选择无缝联机 ZIP</h3>
-            <p data-en="Run DS3Coop.exe from a new folder. Drop in the original Dark Souls III Seamless Co-op 0.1.1 ZIP from Nexus Mods.">把 DS3Coop.exe 放在新文件夹里打开。拖入从 Nexus Mods 下载的黑魂 3 无缝联机 0.1.1 原始 ZIP。</p></li>
-          <li><h3 data-en="Choose the PC game">选择电脑游戏</h3>
-            <p data-en="Select DarkSoulsIII.exe to copy the game next to the tool (about 25 GB). If you have a separate copy, leave this blank.">选原版 DarkSoulsIII.exe。工具会在所在盘新建约 25 GB 的副本。已有独立副本的玩家可以留空。</p></li>
-          <li><h3 data-en="Enter both IPv4 addresses">核对两端地址</h3>
-            <p data-en="Use two LAN addresses or two Tailscale addresses. Click Create pair. Missing components download from GitHub and GitLab (about 20 MB).">用两端的局域网地址，或两端的 Tailscale 地址。点「生成联机包」，工具会从 GitHub 和 GitLab 补齐缺少的组件，约 20 MB。</p></li>
-          <li><h3 data-en="Send only Phone.zip">只发 Phone.zip</h3>
-            <p data-en="Send the ZIP privately to the phone player. Open PC\Game. If you left the game blank, copy its contents next to DarkSoulsIII.exe in your separate installation.">把手机包私发给队友。点「打开电脑目录」。如果之前没选游戏，先把 PC\Game 里的文件复制到独立副本的 DarkSoulsIII.exe 旁。</p></li>
-        </ol>
+    <section id="pc">
+      <div id="pcIntro">
+        <h1 data-en="Set up both players on Windows">在电脑上生成联机包</h1>
+        <p data-en="Each player needs a licensed copy of Dark Souls III. Check for 1.15.2 / 1.35 on both title screens. Quit and back up both saves.">两端各自准备一份有授权的《黑暗之魂 3》。确认电脑和手机都能进标题，版本为 1.15.2 / 1.35。退出游戏，备份存档。</p>
       </div>
-      <aside>
-        <a id="screenLink" class="screen" href="./assets/setup-zh.png">
-          <img id="screen" width="1460" height="1214" src="./assets/setup-zh.png" alt="电脑配对界面，使用示例内网地址">
-        </a>
-        <div class="caption"><span data-en="Example LAN addresses">局域网地址示例</span><button id="zoom" class="copy" type="button" data-en="Enlarge">放大查看</button></div>
-        <a class="more" data-en="Full setup and offline downloads ↗" href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/SETUP.md" data-href-en="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/SETUP.en.md">完整安装指南与离线下载 ↗</a>
-      </aside>
-    </div>
-    <div class="device" id="phone" hidden>
-      <div>
-        <h2 data-en="Install Phone.zip in GameHub">在盖世游戏里装 Phone.zip</h2>
-        <p data-en="Start with the working GameHub entry and the Phone.zip from your friend. For remote play, keep Tailscale connected.">先确认原来的盖世入口能进游戏。准备好队友发来的 Phone.zip。异地时保持 Tailscale 连接。</p>
-        <ol>
-          <li><h3 data-en="Back up the game and saves">先备份，再解压</h3>
-            <p data-en="Quit the game. Back up its folder and saves. Extract Phone.zip beside DarkSoulsIII.exe. Move the files up if your file manager added a Phone folder.">退出游戏，备份游戏目录和存档。把 Phone.zip 解压到 DarkSoulsIII.exe 旁。多出一层 Phone 文件夹时，把里面的文件移出来。</p></li>
-          <li><h3 data-en="Change the launch program">更换启动程序</h3>
-            <p data-en="Edit the same GameHub entry. Select ds3sc_launcher.exe. Keep the game folder as the working directory and leave arguments blank.">编辑原盖世入口，点「选择启动程序」，选 ds3sc_launcher.exe。工作目录用游戏所在目录，启动参数留空。</p></li>
-          <li><h3 data-en="Set the DLL load order">修改 DLL 加载顺序</h3>
-            <p data-en="Set dinput and dinput8 to prefer Native. Start the game and look for Seamless Co-op v0.1.1 on the title screen.">在容器内将 dinput 和 dinput8 都设为优先原装（Native）。启动后确认标题有 Seamless Co-op v0.1.1。</p></li>
-        </ol>
-      </div>
-      <aside>
-        <div class="files">
-          <div data-en="Inside the phone game folder">手机游戏目录</div>
-          <code>DarkSoulsIII.exe</code>
-          <code class="launch">ds3sc_launcher.exe</code>
-          <code>dinput8.dll</code>
-          <code>SeamlessInit.asi</code>
-          <code>SeamlessCoop/ds3sc.dll</code>
+      <div class="columns">
+        <div class="steps">
+          <h2 data-en="Download two files">下载两个文件</h2>
+          <div class="files">
+            <a href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/DS3Coop.exe">
+              <strong>DS3Coop.exe</strong><span>Windows x64 ↓</span>
+            </a>
+            <a href="https://www.nexusmods.com/darksouls3/mods/1895?tab=files">
+              <strong>Seamless Co-op 0.1.1</strong><span>Nexus Mods ↗</span>
+            </a>
+          </div>
+          <p class="note"><span data-en="The app is unsigned. It needs .NET Framework 4.8.">工具未签名，需要 .NET Framework 4.8。</span> <a href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/SHA256SUMS">SHA-256</a></p>
+          <h2 data-en="Create the pair">生成联机包</h2>
+          <ol>
+            <li data-en="Put DS3Coop.exe in an empty folder outside the game. Open it and drop the original Seamless ZIP into the window.">把 DS3Coop.exe 放进游戏目录外的空文件夹。双击打开，拖入刚下载的无缝联机 ZIP。</li>
+            <li data-en="Click Select game and choose DarkSoulsIII.exe in Steam’s Game folder. Allow 25 GB for the copy. If you already made one, leave this blank.">点「选择游戏」，选中 Steam 安装目录里的 DarkSoulsIII.exe。复制游戏约需 25 GB。已备好独立副本就留空。</li>
+            <li data-en="Enter each device’s LAN IPv4. For remote play, copy both addresses from Tailscale. Select DLC only if both players own and installed both expansions.">填两台设备的内网 IPv4。异地联机时都用 Tailscale 里的地址。两人都拥有并安装了两部 DLC 才勾选该项。</li>
+            <li><span data-en="Click Create pair. The app downloads about 20 MB, then checks the files. Send only ">点「生成联机包」。首次会下载约 20 MB 组件。校验完成后，只把 </span><code>Phone.zip</code><span data-en=" to your friend, privately. It contains your room password."> 私发给队友，里面有房间密码。</span></li>
+          </ol>
+          <button id="share" class="action" data-en="Copy the Android guide link">复制手机教程链接</button>
+          <h2 data-en="Join from Windows">从电脑加入</h2>
+          <p data-en="Click Open PC folder. If you left the game field blank, copy everything inside PC\Game into your separate game folder first.">点「打开电脑目录」。如果之前没选游戏，先把 PC\Game 里的内容复制到独立游戏副本中。</p>
+          <p><span data-en="Sign in to Steam and run ">登录 Steam，运行副本里的 </span><code>ds3sc_launcher.exe</code><span data-en=" in the PC copy. Look for Seamless Co-op v0.1.1 on the title screen.">。确认标题有 Seamless Co-op v0.1.1。</span></p>
+          <p><span data-en="Wait for the Android player to use the Crystalline Pendant. Then use the ">等手机玩家用结晶吊坠开房，再用</span><strong data-en="Stone Pendant">灰色石质吊坠</strong><span data-en=" to join.">加入。</span></p>
         </div>
-        <div class="caption"><span data-en="Select the highlighted file in GameHub">盖世里选高亮的文件</span><button id="copy" class="copy" type="button" data-en="Copy filename">复制文件名</button></div>
-        <a class="more" href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/SETUP.md#android" data-en="GameHub and graphics settings ↗" data-href-en="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/SETUP.en.md#android">盖世设置与 OPPO 图形参数 ↗</a>
-      </aside>
-    </div>
-    <div class="session">
-      <div>
-        <h2 data-en="In the game">进游戏后</h2>
-        <p data-en="Sign in to Steam on the PC and start ds3sc_launcher.exe in the PC copy. Check for Seamless Co-op v0.1.1 on both title screens. Rest at the first bonfire to pick up the pendants.">电脑登录 Steam，启动副本里的 ds3sc_launcher.exe。两端标题都有无缝版本号后，进各自的角色。新角色在第一个篝火休息，领取吊坠。</p>
+        <aside>
+          <figure>
+            <a id="screenLink" href="./assets/setup-zh.png"><img id="screen" src="./assets/setup-zh.png" width="1332" height="1020" alt="电脑配对界面，使用示例内网地址"></a>
+            <figcaption><span data-en="Example with a separate copy already prepared">图中已备好游戏副本，地址仅作示例</span><button id="zoom" data-en="Enlarge">放大</button></figcaption>
+          </figure>
+          <div class="tip">
+            <h3 data-en="Already played together?">已经联过机？</h3>
+            <p data-en="Use your original launcher. To check an old pair, place the new utility next to its Pair-… folder. A new pair uses different player IDs and a different password.">直接从原来的启动器进游戏。要检查旧配置，把新版工具放到原来的 Pair-… 文件夹旁。新建配对会换身份和密码。</p>
+          </div>
+        </aside>
       </div>
-      <div class="items">
-        <div><i></i><span data-en="1. Android hosts">1. 手机开房</span><strong data-en="Crystalline Pendant">结晶吊坠</strong></div>
-        <div><i></i><span data-en="2. Windows joins">2. 电脑加入</span><strong data-en="Stone Pendant">石质吊坠</strong></div>
-        <div><i></i><span data-en="Leave the session">离开房间</span><strong data-en="Rusted Pendant">锈蚀吊坠</strong></div>
+    </section>
+    <section id="phone" hidden>
+      <div id="phoneIntro">
+        <h1 data-en="Install Phone.zip in GameHub">在盖世游戏里安装 Phone.zip</h1>
+        <p data-en="Use the file sent by your PC teammate. Open the game in its usual container first. Check for 1.15.2 and 1.35 on the title screen, then quit.">用队友私发的压缩包。先用原来的容器启动游戏，确认版本为 1.15.2 / 1.35，退出游戏。</p>
       </div>
-    </div>
-  </section>
-  <section class="wrap faq" id="help">
-    <h2 data-en="Troubleshooting">常见问题</h2>
-    <div>
-      <details><summary data-en="Only the original title appears">手机上还是原版标题</summary>
-        <p data-en="Check for SeamlessInit.asi beside the game. Use the launcher in Phone.zip. Run it once with --check, read GameHub-check.txt, then remove the argument.">检查游戏旁边有没有 SeamlessInit.asi，入口要选手机包里的启动器。临时填 --check 启动一次，查看 GameHub-check.txt，再清空参数。</p></details>
-      <details><summary data-en="I can't find my friend's world">开了房间，电脑搜不到</summary>
-        <p data-en="Use files from the same pair. Each steam_settings/custom_broadcasts.txt should list the other player's current address. Keep Tailscale online on both devices for remote play.">两端要使用同一次配对的文件。各自检查 steam_settings/custom_broadcasts.txt 里的地址是否仍是对方的。异地时保持两端 Tailscale 在线。</p></details>
-      <details><summary data-en="How do I keep my character?">下次怎么接着玩</summary>
-        <p data-en="Disconnect with the Rusted Pendant, then save and quit. Keep both launchers, the GameHub container, LANProfile and saves. Reuse your pair. Creating a new pair changes identities.">先用锈蚀吊坠断开，再正常保存退出。保留两端入口、盖世容器、LANProfile 和存档。下次直接启动，重新配对会换身份。</p></details>
-      <a class="more" data-en="All troubleshooting steps ↗" href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/TROUBLESHOOTING.md" data-href-en="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/TROUBLESHOOTING.md#english">全部排查步骤 ↗</a>
-    </div>
-  </section>
-</main>
-<footer class="wrap">
-  <span data-en="Independent GameHub adapter">GameHub 社区适配器</span>
-  <a href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/VERIFICATION.md" data-en="Test results" data-href-en="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/VERIFICATION.md#english">实测范围</a>
-  <a href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases" data-en="Releases">历史版本</a>
-  <a href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/THIRD_PARTY.md" data-en="Credits">组件来源</a>
-</footer>
-<dialog id="viewer">
- <form method="dialog"><button data-en="Close ×">关闭 ×</button></form>
- <img alt="" id="preview">
-</dialog>
-<output id="feedback" aria-live="polite"></output>
+      <div class="columns">
+        <div class="steps">
+          <h2 data-en="Extract beside the game">解压到游戏目录</h2>
+          <p data-en="Back up the game folder and saves. Extract Phone.zip. Move its contents into the folder that contains DarkSoulsIII.exe.">先备份游戏目录和存档。解压 Phone.zip，把里面的文件放到 DarkSoulsIII.exe 所在的文件夹。</p>
+          <pre aria-label="Game folder">DarkSoulsIII.exe
+<strong>ds3sc_launcher.exe</strong>
+dinput8.dll
+SeamlessInit.asi
+SeamlessCoop/
+LANProfile/
+steam_settings/</pre>
+          <p class="note" data-en="Both EXEs should be side by side. If there is an extra Phone folder, move its contents up one level.">两个 exe 应该并排出现。如果多了一层 Phone 文件夹，把里面的内容移上一层。</p>
+          <h2 data-en="Edit the existing GameHub entry">改盖世游戏的启动程序</h2>
+          <ol>
+            <li data-en="Edit the entry you used before. Select ds3sc_launcher.exe from the phone archive as the startup program.">编辑原来的游戏入口。点「选择启动程序」，选手机包里的 ds3sc_launcher.exe。</li>
+            <li data-en="Use the game folder as the working directory. Leave launch arguments blank.">工作目录选游戏文件夹，启动参数留空。</li>
+            <li data-en="Set dinput and dinput8 to prefer Native in the container’s DLL settings. Keep your existing graphics driver.">在容器的 DLL 设置里，把 dinput 和 dinput8 都设为优先原装（Native）。保留原来能用的驱动。</li>
+          </ol>
+          <button id="copy" class="action" data-en="Copy launcher filename">复制启动文件名</button>
+          <h2 data-en="Open the world">手机开房</h2>
+          <p><span data-en="Look for ">标题画面应显示 </span><strong>Seamless Co-op v0.1.1</strong><span data-en=" on the title screen. Load a character. Rest at the first bonfire in the Cemetery of Ash if you just started.">。进入角色，新角色先在灰烬墓地第一个篝火休息一次。</span></p>
+          <p><span data-en="Use the purple ">在背包里使用紫色</span><strong data-en="Crystalline Pendant">结晶吊坠</strong><span data-en=". Your friend joins with the Stone Pendant. Meet at the same bonfire and check that you can see each other move.">。等队友用石质吊坠加入。到同一篝火，确认双方都能看到对方移动。</span></p>
+        </div>
+        <aside>
+          <div class="tip">
+            <h3 data-en="Which launcher?">两个启动器同名</h3>
+            <p data-en="Use the one in Phone.zip on Android. The copy from PC\Game cannot load the Android adapter.">手机只用 Phone.zip 里的启动器。如果拿了 PC\Game 里的同名文件，盖世游戏可能只进原版标题。</p>
+          </div>
+          <div class="tip">
+            <h3 data-en="Keep your character">下次继续玩</h3>
+            <p data-en="Use the same GameHub entry, container and LANProfile. Back up your .m58 saves separately. Phone.zip only contains the initial settings and mod files.">沿用原入口、容器和 LANProfile。单独备份 .m58 存档。Phone.zip 只包含最初的配置和联机组件。</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <section id="help">
+      <h2 data-en="Troubleshooting">常见问题</h2>
+      <details>
+        <summary data-en="The phone still shows the regular title screen">手机还是原版标题，提示登录服务器</summary>
+        <p data-en="Cancel the login prompt. Check that SeamlessInit.asi is beside DarkSoulsIII.exe. Select the launcher from Phone.zip and check the two DLL overrides.">取消登录。确认 SeamlessInit.asi 和 DarkSoulsIII.exe 在同一层。检查是否选了手机包里的启动器，以及两项 DLL 是否都设为优先原装。</p>
+      </details>
+      <details>
+        <summary data-en="Both players have the mod but the host is missing">两边都有无缝标记，搜不到房间</summary>
+        <p data-en="Check that you used the same pair. Each steam_settings\custom_broadcasts.txt should list the other device. After an address change, back up and update the file on the other device.">先确认两端来自同一组配对。各自的 steam_settings\custom_broadcasts.txt 里填的是对方的地址。换网后地址变了，就备份并修改另一端的这个文件。</p>
+      </details>
+      <details>
+        <summary data-en="Show Phone.zip is disabled">无法定位 Phone.zip</summary>
+        <p data-en="Check the selected Pair-… folder. Restore the original archive and matching files from your backup, then click Check files.">核对工具显示的 Pair-… 目录。按窗口提示从同一份备份恢复原包和对应文件，点「检查手机包和配置」。</p>
+      </details>
+      <details>
+        <summary data-en="The component download failed">组件下载失败</summary>
+        <p><span data-en="Put the missing component into the parts folder. ">在工具里点「打开离线目录」，把报错的组件放进 parts。</span><a data-en="Component list and downloads" href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/SETUP.md#offline" data-href-en="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/SETUP.en.md#offline">组件列表和下载地址</a></p>
+      </details>
+    </section>
+    <footer>
+      <a href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/SETUP.md" data-href-en="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/SETUP.en.md" data-en="Installation and restore">安装与恢复</a>
+      <a href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/TROUBLESHOOTING.md" data-href-en="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/TROUBLESHOOTING.md#english" data-en="Troubleshooting">故障排查</a>
+      <a href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/VERIFICATION.md" data-href-en="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/VERIFICATION.md#english" data-en="Test results">实测记录</a>
+      <a href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases" data-en="Releases">版本记录</a>
+    </footer>
+  </main>
+  <div id="feedback" role="status"></div>
+  <dialog id="viewer">
+    <form method="dialog"><button data-en="Close">关闭</button></form>
+    <img id="preview" alt="">
+  </dialog>
 </body>
 </html>
