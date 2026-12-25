@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.2](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/tag/v0.2.2)
+
+工具会查找 Steam 库和旁边的无缝 ZIP。需要复制游戏时，点「使用检测到的游戏」。复制时按 1.15.2 的文件清单校验，发现损坏会提示具体文件。已有配对可以继续使用。
+
+The app finds Steam libraries and a single Seamless ZIP beside the executable. Click **Use detected game** to make a separate copy. The app checks each file against the 1.15.2 manifest while copying and names any mismatched file. Existing pairs still work.
+
 ## [0.2.1](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/tag/v0.2.1)
 
 升级时把新版 `DS3Coop.exe` 放到原来的配对目录旁即可。两端正在使用的启动器可继续用。

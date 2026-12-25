@@ -1,6 +1,6 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="DS3 GameHub Co-op 0.2.1" Width="690" MinWidth="610" SizeToContent="Height"
+        Title="DS3 GameHub Co-op 0.2.2" Width="690" MinWidth="610" SizeToContent="Height"
         WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize" Background="#FAFAFA"
         Foreground="#202124" FontSize="14" FontFamily="Segoe UI, Microsoft YaHei UI"
         UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" AllowDrop="True">
@@ -63,7 +63,8 @@
      <TextBox x:Name="Archive" IsReadOnly="True" IsTabStop="False"/>
     </DockPanel>
     <DockPanel>
-     <Button DockPanel.Dock="Right" x:Name="ClearGame" Style="{StaticResource link}" Visibility="Hidden"/>
+     <Button DockPanel.Dock="Right" x:Name="ClearGame" Style="{StaticResource link}" Visibility="Collapsed"/>
+     <Button DockPanel.Dock="Right" x:Name="UseSteam" Style="{StaticResource link}" Visibility="Collapsed"/>
      <TextBlock x:Name="GameLabel" VerticalAlignment="Center" FontWeight="SemiBold"/>
     </DockPanel>
     <DockPanel Margin="0,4,0,0">

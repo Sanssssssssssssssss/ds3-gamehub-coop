@@ -16,7 +16,7 @@ using Microsoft.Win32;
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 [assembly: System.Reflection.AssemblyTitle("DS3 GameHub Co-op")]
 [assembly: System.Reflection.AssemblyProduct("DS3 GameHub Co-op")]
-[assembly: System.Reflection.AssemblyVersion("0.2.1.0")]
+[assembly: System.Reflection.AssemblyVersion("0.2.2.0")]
 
 namespace GameHubCoop
 {
@@ -25,7 +25,7 @@ namespace GameHubCoop
         const string Site = "https://sanssssssssssssssss.github.io/ds3-gamehub-coop/";
         const string Nexus = "https://www.nexusmods.com/darksouls3/mods/1895?tab=files";
         readonly string root = Path.GetDirectoryName(typeof(App).Assembly.Location);
-        string mod = "", game = "", previous, detected = "";
+        string mod = "", game = "", steamGame = "", previous, detected = "";
         bool en, done, returning;
         Pair pair;
         CancellationTokenSource running;
@@ -71,6 +71,9 @@ namespace GameHubCoop
                     Box("PC").Text = detected;
                 }
                 catch (NetworkInformationException) {}
+                // Suggest locations without opting the player into a full copy.
+                try { steamGame = GameCopy.Find(root); } catch (Exception) { steamGame = ""; }
+                try { mod = GameCopy.FindArchive(root); } catch (IOException) {} catch (UnauthorizedAccessException) {}
                 var list = (ComboBox)View.FindName("History");
                 var folders = Directory.GetDirectories(root, "Pair-*")
                     .Where(p => (File.GetAttributes(p) & FileAttributes.ReparsePoint) == 0 &&
@@ -113,6 +116,7 @@ namespace GameHubCoop
                 Render();
             };
             Btn("PickMod").Click += delegate { Choose(true); };
+            Btn("UseSteam").Click += delegate { game = steamGame; Render(); };
             Btn("PickGame").Click += delegate { Choose(false); };
             Btn("ClearGame").Click += delegate { game = ""; Render(); };
             Btn("Make").Click += async delegate { await Run(); };
@@ -136,7 +140,9 @@ namespace GameHubCoop
                 var chosen = (string[])e.Data.GetData(DataFormats.FileDrop);
                 if (chosen.Length == 1 && chosen[0].EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
                 { mod = chosen[0]; Render(); }
-                else Info(T("请拖入一个无缝联机 ZIP。", "Drop one Seamless Co-op ZIP."), true);
+                else if (chosen.Length == 1 && String.Equals(Path.GetFileName(chosen[0]), "DarkSoulsIII.exe", StringComparison.OrdinalIgnoreCase))
+                { game = chosen[0]; Render(); }
+                else Info(T("请拖入一个无缝联机 ZIP 或 DarkSoulsIII.exe。", "Drop a single Seamless ZIP or DarkSoulsIII.exe."), true);
                 e.Handled = true;
             };
             View.Closing += (sender, e) => { if (running != null) { e.Cancel = true; running.Cancel(); } };
@@ -251,10 +257,18 @@ namespace GameHubCoop
             Label("GameLabel").Text = T("复制电脑游戏（可选）", "Copy the PC game (optional)");
             Btn("PickGame").Content = T("选择游戏…", "Select game…");
             Btn("ClearGame").Content = T("清除", "Clear");
-            Btn("ClearGame").Visibility = game == "" ? Visibility.Hidden : Visibility.Visible;
+            Btn("ClearGame").Visibility = game == "" ? Visibility.Collapsed : Visibility.Visible;
+            Btn("UseSteam").Content = T("使用检测到的游戏", "Use detected game");
+            Btn("UseSteam").ToolTip = steamGame;
+            Btn("UseSteam").Visibility = steamGame != "" && game == "" ? Visibility.Visible : Visibility.Collapsed;
             Box("Game").Text = game == "" ? T("已有游戏副本就留空", "Leave blank if you already have a separate copy") : game;
             Box("Game").ToolTip = game == "" ? null : game;
-            Label("GameHint").Text = T("选择 DarkSoulsIII.exe 后会另存一份游戏，约需 25 GB。", "Selecting DarkSoulsIII.exe creates a separate copy (about 25 GB).");
+            if (game.Length > 58)
+                Box("Game").Text = Path.GetPathRoot(game) + @"…\" + Path.GetFileName(Path.GetDirectoryName(game)) + @"\" + Path.GetFileName(game);
+            Label("GameHint").Text = game.Length == 0 && steamGame.Length != 0 ?
+                T("已在 " + Path.GetPathRoot(steamGame) + " 找到游戏。选用后会创建独立副本，请预留 28 GB。",
+                  "Found the game on " + Path.GetPathRoot(steamGame) + ". Allow 28 GB if you choose to copy it.") :
+                T("选中 DarkSoulsIII.exe 后会复制并校验游戏，请预留 28 GB。", "Allow 28 GB to copy and verify the game if you select DarkSoulsIII.exe.");
             Label("PCLabel").Text = T("电脑 IPv4", "PC IPv4");
             Label("PhoneLabel").Text = T("手机 IPv4", "Phone IPv4");
             UpdateDetected();

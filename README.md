@@ -1,6 +1,6 @@
 # DS3 GameHub Co-op
 
-[English](README.en.md) · [安装指南](docs/SETUP.md) · [故障排查](docs/TROUBLESHOOTING.md) · [更新记录](CHANGELOG.md)
+[English](README.en.md) · [安装指南](docs/SETUP.md) · [故障排查](docs/TROUBLESHOOTING.md) · [更新记录](CHANGELOG.md) · [两台电脑联机请用 DS3 LAN](https://github.com/Sanssssssssssssssss/ds3-lan-coop)
 
 用盖世游戏（GameHub）在安卓手机上开房，Windows 玩家通过《黑暗之魂 3》无缝联机加入。支持局域网和 Tailscale。
 
@@ -12,8 +12,8 @@
 
 两端各自准备有授权的游戏，确认都能进标题画面，左上角显示 **1.15.2 / 1.35**。退出游戏，备份存档和手机游戏目录。
 
-1. 在游戏目录外新建文件夹，放入 `DS3Coop.exe`，打开后拖入无缝联机 ZIP。
-2. 点「选择游戏」，选中 Steam 版的 `DarkSoulsIII.exe`。工具会复制一份游戏，约需 25 GB。[已有独立副本可以留空](docs/SETUP.md#existing)。
+1. 在游戏目录外新建文件夹，把 `DS3Coop.exe` 和无缝联机 ZIP 放在一起，打开工具。若未识别到 ZIP，直接拖入窗口。
+2. 点「使用检测到的游戏」，或拖入 Steam 版的 `DarkSoulsIII.exe`。复制前请预留 28 GB。[已有独立副本可以留空](docs/SETUP.md#existing)。
 3. 填两台设备的局域网 IPv4。异地联机时两边都填 Tailscale 地址。核对 DLC，点「生成联机包」。
 4. 点「定位 Phone.zip」，只把这个包私发给手机玩家。包里有房间密码和内网地址。
 

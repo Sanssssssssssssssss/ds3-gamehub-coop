@@ -14,4 +14,6 @@ The app embeds our launcher, ASI adapter, templates and manifest. Supply the gam
 | [me3 discussion](https://github.com/garyttierney/me3/discussions/118) | Reference for the extension initialization contract. |
 | [Tailscale](https://tailscale.com/download) | Optional connectivity between private networks. |
 
+The Windows game detection and copy code and the file manifest come from [DS3 LAN](https://github.com/Sanssssssssssssssss/ds3-lan-coop/tree/v0.1.0) under the [MIT license](https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/v0.1.0/LICENSE). The manifest contains names, sizes and SHA-256 hashes.
+
 The names of the game and of the third-party tools identify compatibility. Setup screenshots show the actual Windows interface with example addresses.

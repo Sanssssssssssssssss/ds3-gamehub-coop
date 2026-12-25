@@ -13,14 +13,14 @@ Use the LAN IPv4 of each device at home. For remote play, make sure both devices
 ## Create a pair
 
 1. On 64-bit Windows with .NET Framework 4.8, put [DS3Coop.exe](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/DS3Coop.exe) in an empty folder, for example `D:\DS3Pair`. The executable is unsigned. Check it against [SHA256SUMS](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/SHA256SUMS).
-2. Download **Seamless Co-op 0.1.1 for Dark Souls III** manually from [Nexus Mods](https://www.nexusmods.com/darksouls3/mods/1895?tab=files). Drop the ZIP into the app.
-3. Choose whether to copy the game using the table below. To find `DarkSoulsIII.exe`, right-click the game in Steam and choose **Manage → Browse local files**. Open `Game`.
+2. Download **Seamless Co-op 0.1.1 for Dark Souls III** manually from [Nexus Mods](https://www.nexusmods.com/darksouls3/mods/1895?tab=files). Keep the ZIP next to the app. The app selects it at startup if exactly one ZIP has `Seamless` in its name. If several match, drop the one you want into the window.
+3. To make a new copy, click **Use detected game**. Hover over the button for the full path. If the game was not found, right-click it in Steam, choose **Manage → Browse local files** and drag `DarkSoulsIII.exe` from `Game` into the window. Leave this blank if you have a separate copy.
 4. Check both addresses. Enable DLC only if both players own and have installed both expansions. Click **Create pair**. The app downloads missing components and verifies the files.
 
 <a id="existing"></a>
 | PC game | Next step |
 | --- | --- |
-| Selected `DarkSoulsIII.exe` | Allow about 25 GB on the NTFS or exFAT drive containing the tool. The app copies game files into a new folder. Click **Open PC folder** to find the launcher. |
+| Selected `DarkSoulsIII.exe` | Allow 28 GB on the NTFS or exFAT drive containing the tool. The app checks each copy against the [1.15.2 manifest](../templates/game-1.15.2.csv). If a file differs, check the version, the DLC selection and the original installation. Click **Open PC folder** to find the launcher. |
 | Left blank | Back up your separate game copy. Copy the **contents** of `PC\Game` next to its `DarkSoulsIII.exe`. Keep this copy separate from Steam. |
 
 ![Windows setup with example LAN addresses and no game copy selected](assets/setup-en.png)

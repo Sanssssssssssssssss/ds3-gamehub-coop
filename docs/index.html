@@ -50,8 +50,8 @@
           <p class="note"><span data-en="The app is unsigned. It needs .NET Framework 4.8.">工具未签名，需要 .NET Framework 4.8。</span> <a href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/SHA256SUMS">SHA-256</a></p>
           <h2 data-en="Create the pair">生成联机包</h2>
           <ol>
-            <li data-en="Put DS3Coop.exe in an empty folder outside the game. Open it and drop the original Seamless ZIP into the window.">把 DS3Coop.exe 放进游戏目录外的空文件夹。双击打开，拖入刚下载的无缝联机 ZIP。</li>
-            <li data-en="Click Select game and choose DarkSoulsIII.exe in Steam’s Game folder. Allow 25 GB for the copy. If you already made one, leave this blank.">点「选择游戏」，选中 Steam 安装目录里的 DarkSoulsIII.exe。复制游戏约需 25 GB。已备好独立副本就留空。</li>
+            <li data-en="Put DS3Coop.exe and the mod ZIP together outside the game. Open the app. Drop in the ZIP if needed.">把 DS3Coop.exe 和原始 ZIP 放进游戏目录外的新文件夹。打开工具，未识别时手动拖入 ZIP。</li>
+            <li data-en="Click Use detected game or drop in DarkSoulsIII.exe. Allow 28 GB. Leave this field blank if you have a separate copy.">点「使用检测到的游戏」或拖入 Steam 版的 DarkSoulsIII.exe。预留 28 GB。已有独立副本就留空。</li>
             <li data-en="Enter each device’s LAN IPv4. For remote play, copy both addresses from Tailscale. Select DLC only if both players own and installed both expansions.">填两台设备的内网 IPv4。异地联机时都用 Tailscale 里的地址。两人都拥有并安装了两部 DLC 才勾选该项。</li>
             <li><span data-en="Click Create pair. The app downloads about 20 MB, then checks the files. Send only ">点「生成联机包」。首次会下载约 20 MB 组件。校验完成后，只把 </span><code>Phone.zip</code><span data-en=" to your friend, privately. It contains your room password."> 私发给队友，里面有房间密码。</span></li>
           </ol>
@@ -137,6 +137,7 @@ steam_settings/</pre>
       <a href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/TROUBLESHOOTING.md" data-href-en="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/TROUBLESHOOTING.md#english" data-en="Troubleshooting">故障排查</a>
       <a href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/VERIFICATION.md" data-href-en="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/blob/main/docs/VERIFICATION.md#english" data-en="Test results">实测记录</a>
       <a href="https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases" data-en="Releases">版本记录</a>
+      <a href="https://github.com/Sanssssssssssssssss/ds3-lan-coop" data-href-en="https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/README.en.md" data-en="Two Windows PCs">两台电脑联机</a>
     </footer>
   </main>
   <div id="feedback" role="status"></div>

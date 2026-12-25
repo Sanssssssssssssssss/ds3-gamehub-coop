@@ -13,7 +13,7 @@ if ((Test-Path -LiteralPath $file) -or (Test-Path -LiteralPath $app) -or (Test-P
 $items=@(
     'LICENSE','THIRD_PARTY.md','README.md','README.en.md','CHANGELOG.md','CONTRIBUTING.md',
     'Prepare.ps1','Test-Pair.ps1','parts.csv','tools/Kit.ps1','tools/Package.ps1','tests/Offline.ps1',
-    'templates/settings.ini','templates/steam_interfaces.txt','src/Build.ps1','src/StartGame.cpp',
+    'templates/settings.ini','templates/game-1.15.2.csv','templates/steam_interfaces.txt','src/Build.ps1','src/StartGame.cpp',
     'src/SeamlessInit.cpp','src/build/ds3sc_launcher.exe','src/build/SeamlessInit.asi','src/build/SHA256SUMS',
     'src/Desktop/App.cs','src/Desktop/Components.cs','src/Desktop/Pair.cs','src/Desktop/GameCopy.cs',
     'src/Desktop/Main.xaml','src/Desktop/Build.ps1','tests/Desktop.ps1','DS3Coop.exe',

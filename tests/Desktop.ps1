@@ -38,8 +38,27 @@ try {
     $null = $zip.CreateEntry('../escape.txt')
     $null = $zip.CreateEntry('dummy/extra.dll')
 } finally { $zip.Dispose() }
+$manifest=foreach ($line in Get-Content "$repo\templates\game-1.15.2.csv"){
+    $name=($line -split ',')[0]
+    New-FixtureFile "$game\$name" ("game "+$name)
+    "$name,$((Get-Item -LiteralPath "$game\$name").Length),$((Get-FileHash -LiteralPath "$game\$name").Hash)"
+}
+$manifest | Set-Content "$work\templates\game-1.15.2.csv" -Encoding ascii
+foreach ($f in 'old.asi','private.sl2','save\user.u25','sound\unrelated.fsb'){New-FixtureFile "$game\$f" 'private'}
 & "$work\src\Desktop\Build.ps1"
 $null = [Reflection.Assembly]::LoadFrom("$bin\DS3Coop.exe")
+$type=[GameHubCoop.App].Assembly.GetType("GameHubCoop.GameCopy")
+$flags=[Reflection.BindingFlags]'NonPublic,Static'
+$lookup=$type.GetMethod('FindIn',$flags)
+$vdf=Join-Path $work 'Steam\steamapps\libraryfolders.vdf'
+New-FixtureFile $vdf ('"path" "'+$work.Replace('\','\\')+'"')
+$found="$work\steamapps\common\DARK SOULS III\Game\DarkSoulsIII.exe"
+New-FixtureFile $found 'fixture'
+Assert-Desktop ($lookup.Invoke($null,[object[]]@("$work\Steam","$bin")) -eq $found) 'Second Steam library was missed'
+$scan=$type.GetMethod('FindArchive',$flags)
+Assert-Desktop ($scan.Invoke($null,[object[]]@("$parts")) -eq "$parts\Seamless.zip") 'Unique mod ZIP was missed'
+Copy-Item "$parts\Seamless.zip" "$parts\Seamless-extra.zip"
+Assert-Desktop ($scan.Invoke($null,[object[]]@("$parts")) -eq '') 'Ambiguous mod input must require a choice'
 $app = [GameHubCoop.App]::new($true,$false)
 $app.View.FindName('PC').Text = '10.0.0.10'
 $app.View.FindName('Phone').Text = '10.0.0.11'
@@ -82,13 +101,6 @@ try {
 } finally { $again.View.Close() }
 Assert-Desktop (!(Test-Path "$first\PC\Game\DarkSoulsIII.exe")) 'Unexpected game copy'
 $base = @(Get-ChildItem $first -Recurse -File | Get-FileHash | Select-Object -ExpandProperty Hash)
-foreach ($f in 'DarkSoulsIII.exe','binkw64.dll','fmod_event64.dll','fmodex64.dll','movie\intro.bik',
-    'sound\en\clip.fsb','old.asi','private.sl2','steam_api64.dll','save\user.u25') {
-    New-FixtureFile "$game\$f" ("game "+$f)
-}
-foreach ($n in 'Data0','Data1','Data2','Data3','Data4','Data5','DLC1','DLC2') {
-    foreach ($ext in 'bdt','bhd') {New-FixtureFile "$game\$n.$ext" $n}
-}
 $original = @(Get-ChildItem $game -Recurse -File | Get-FileHash | Select-Object -ExpandProperty Hash)
 $job = [GameHubCoop.Pair]::new()
 $job.Root=$bin; $job.Output="$bin\Pair-copy"
@@ -98,8 +110,10 @@ $job.Expansions=$true
 $null = $job.Create().GetAwaiter().GetResult()
 & "$work\Test-Pair.ps1" -Pair $job.Output
 $desktop = "$bin\Pair-copy\PC\Game"
-Assert-Desktop ((Get-Content "$desktop\sound\en\clip.fsb") -eq 'game sound\en\clip.fsb') 'Missing audio'
-Assert-Desktop ((Get-Content "$desktop\DLC2.bdt") -eq 'DLC2') 'Missing expansion'
+$audio=($manifest | Where-Object {$_ -like 'sound/*.fsb,*'} | Select-Object -First 1) -split ','
+Assert-Desktop ($audio[0] -and (Get-FileHash -LiteralPath "$desktop\$($audio[0])").Hash -eq $audio[2]) 'Missing audio'
+Assert-Desktop (!(Test-Path "$desktop\sound\unrelated.fsb")) 'Unlisted media was copied'
+Assert-Desktop ((Get-Content "$desktop\DLC2.bdt") -eq 'game DLC2.bdt') 'Missing expansion'
 Assert-Desktop (!(Test-Path "$desktop\private.sl2") -and !(Test-Path "$desktop\old.asi")) 'Unrelated source file copied'
 Assert-Desktop ((Get-Content "$desktop\SeamlessCoop\ds3sc_settings.ini" -Raw) -match 'mod_language_override = schinese') 'Chinese locale'
 $phone = [IO.Compression.ZipFile]::OpenRead("$bin\Pair-copy\Phone.zip")
@@ -126,6 +140,12 @@ $job.Phone='10.0.0.11'
 $job.Mod="$parts\Loader.zip"
 Assert-Refused 'Seamless'
 $job.Mod="$parts\Seamless.zip"
+$bytes=[IO.File]::ReadAllBytes("$game\Data5.bdt")
+$bytes[0]=$bytes[0] -bxor 1
+[IO.File]::WriteAllBytes("$game\Data5.bdt",$bytes)
+Assert-Refused 'Data5.bdt'
+$bytes[0]=$bytes[0] -bxor 1
+[IO.File]::WriteAllBytes("$game\Data5.bdt",$bytes)
 $cancel=[Threading.CancellationTokenSource]::new()
 $job.Cancel=$cancel.Token
 $job.Progress=[Action[string]]{param($message) if ($message -like 'Copying PC*') { $cancel.Cancel() }}

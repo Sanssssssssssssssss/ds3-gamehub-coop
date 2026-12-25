@@ -1,6 +1,6 @@
 # DS3 GameHub Co-op
 
-[简体中文](README.md) · [Setup guide](docs/SETUP.en.md) · [Troubleshooting](docs/TROUBLESHOOTING.md#english) · [Changelog](CHANGELOG.md)
+[简体中文](README.md) · [Setup guide](docs/SETUP.en.md) · [Troubleshooting](docs/TROUBLESHOOTING.md#english) · [Changelog](CHANGELOG.md) · [Two Windows PCs](https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/README.en.md)
 
 Host Dark Souls III in GameHub on Android and join from Windows with Seamless Co-op. Play on the same LAN or connect over Tailscale.
 
@@ -12,8 +12,8 @@ Already played together? Keep using your original `ds3sc_launcher.exe` files. To
 
 Each player needs a licensed copy that reaches the title screen. Check for **App Ver. 1.15.2 / Regulation Ver. 1.35** on both devices. Quit, then back up your saves and the game folder on Android.
 
-1. Put `DS3Coop.exe` in a new folder outside the game. Open it and drop the Seamless Co-op ZIP into the window.
-2. Click **Select game** and choose `DarkSoulsIII.exe` from Steam. Allow about 25 GB for a separate copy. [Skip this if you already have a copy](docs/SETUP.en.md#existing).
+1. Put `DS3Coop.exe` and the Seamless ZIP in a new folder outside the game. Open the app. If the ZIP is missing from the window, drop it in.
+2. Click **Use detected game** or drop in the Steam copy of `DarkSoulsIII.exe`. Set aside 28 GB. [Skip this if you already have a copy](docs/SETUP.en.md#existing).
 3. Enter both LAN IPv4 addresses. For remote play use both Tailscale addresses. Check the DLC option and click **Create pair**.
 4. Click **Show Phone.zip**. Send only that file to the Android player in private. It contains the room password and the PC address.
 

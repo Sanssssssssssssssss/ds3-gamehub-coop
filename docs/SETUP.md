@@ -18,14 +18,14 @@
 ## 在电脑上配对
 
 1. 新建一个空目录，例如 `D:\DS3Pair`。放入 [DS3Coop.exe](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/DS3Coop.exe)。发布版没有代码签名，可先核对 [SHA256SUMS](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/SHA256SUMS)。
-2. 到 [Nexus Mods](https://www.nexusmods.com/darksouls3/mods/1895?tab=files) 下载 **Dark Souls III 的 Seamless Co-op 0.1.1**。选手动下载，保留 ZIP。将它拖进工具窗口。
-3. 按下表决定是否「选择游戏」。在 Steam 库右键游戏，选「管理 → 浏览本地文件」，在 `Game` 文件夹内找到 `DarkSoulsIII.exe`。
+2. 到 [Nexus Mods](https://www.nexusmods.com/darksouls3/mods/1895?tab=files) 下载 **Dark Souls III 的 Seamless Co-op 0.1.1**。保留原始 ZIP，放在工具旁。打开工具时，它会选择同目录中唯一一个文件名含 `Seamless` 的 ZIP。若有多个候选，请把需要的 ZIP 拖进窗口。
+3. 要新建电脑副本，点「使用检测到的游戏」。鼠标停在按钮上能看到完整路径。若没找到游戏，在 Steam 库右键游戏，选「管理 → 浏览本地文件」，从 `Game` 文件夹拖入 `DarkSoulsIII.exe`。如果已经准备了独立副本，这一栏留空。
 4. 确认电脑和手机地址。双方都拥有并安装两部 DLC 才勾选该项。点「生成联机包」。工具会获取缺少的组件，检查每个文件并生成两套配置。
 
 <a id="existing"></a>
 | 「复制电脑游戏」 | 完成后怎么做 |
 | --- | --- |
-| 选了 `DarkSoulsIII.exe` | 在工具所在盘留足约 25 GB，使用 NTFS 或 exFAT。工具只读源目录，复制本体文件到新目录。点「打开电脑目录」即可找到启动器 |
+| 选了 `DarkSoulsIII.exe` | 在工具所在的 NTFS 或 exFAT 盘预留 28 GB。工具会按 [1.15.2 文件清单](../templates/game-1.15.2.csv)复制并校验文件。若提示版本不符，先核对文件名和 DLC，再检查原版安装。点「打开电脑目录」即可找到启动器 |
 | 留空 | 使用事先备好的独立游戏副本。把 `PC\Game` **里面的文件**复制到该副本的 `DarkSoulsIII.exe` 旁。覆盖前先备份。不要直接覆盖 Steam 安装目录 |
 
 ![Windows 配对界面，示例为已有独立副本的情况](assets/setup-zh.png)

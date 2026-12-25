@@ -202,7 +202,7 @@ namespace GameHubCoop
                 throw new IOException(English ? "Select a new pair folder." : "目标目录已存在，请使用新的配对目录。");
             if (File.Exists(Path.Combine(root, "DarkSoulsIII.exe")))
                 throw new IOException(English ? "Move DS3Coop.exe outside the game folder." : "请将 DS3Coop.exe 移到游戏目录之外。");
-            var game = String.IsNullOrEmpty(GameExe) ? null : new GameCopy(GameExe, root, Expansions, English);
+            var game = String.IsNullOrEmpty(GameExe) ? null : new GameCopy(GameExe, final, Expansions, English);
             var files = new Components(English, Progress, Cancel);
             await files.Collect(Mod, Path.Combine(root, "parts"), Online);
             Chinese = !English && files.Files.Any(x => x.Optional && x.Bytes != null);
