@@ -1,44 +1,74 @@
-[首页](../README.md) · [English](#english)
+[首页](../README.md) · [安装指南](SETUP.md) · [English](#english)
 
-# 故障排查
+# 常见问题
 
-先看最后一个成功的步骤。电脑能连到手机，只能说明网络有响应。确认角色同步需要两人到同一区域各自移动。
+## 生成联机包时出错
 
-| 现象 | 下一步 |
+| 提示 | 怎么处理 |
 | --- | --- |
-| 缺少或不匹配的文件 | 将解压的依赖按项目分开，重新运行 `.\Prepare.ps1 -CheckOnly`。用 `Get-FileHash` 对照 [parts.csv](../parts.csv)。两份同名 DLL 都要保留。 |
-| 原版也黑屏 | 从未改动的副本确认原版能进标题。优先检查 GPU 驱动、转译器和容器。 |
-| 只出现普通标题 | 确认手机复制了 `Phone/Game`，检查 Native DLL 设置。查看 `SeamlessInit.log` 最后一次启动的记录。应先后出现 `modengine_ext_init returned 1` 和 `extension present 1`。 |
-| 手机提示缺文件 | 在手机启动器参数中临时填 `--check`，启动一次后读同目录 `GameHub-check.txt`。此模式只检查文件是否存在。清空参数再正常启动。 |
-| 角色消失 | 确认入口、容器、身份和存档后缀。优先恢复原来的配置与存档备份。不要反复生成身份。 |
-| 能开房但搜不到 | 核对两端版本和房间密码。确认 `custom_broadcasts.txt` 指向对方，同一端口为 47584。两人各用自己的身份。 |
-| 画面停止，队友仍在房间 | 在 `DS3Diag` 中找 `VK_ERROR_DEVICE_LOST`。曾在 OPPO 上遇到。保留存档后用已验证的图形设置重试。 |
+| Seamless 缺失或版本不符 | 选择《黑暗之魂 3》无缝联机 **0.1.1** 的完整 ZIP。只选启动器或单独的 DLL 都不够 |
+| Loader、Bridge 或 Goldberg 下载失败 | 打开[离线安装](SETUP.md#offline)，只补提示的组件。把损坏的旧压缩包移出 `parts` 后再试 |
+| 地址无效 | 填两个不同的内网 IPv4。去掉端口、斜杠和空格。检查电脑地址是否取自正确的网卡 |
+| 复制失败 | 退出游戏。选择原安装的 `DarkSoulsIII.exe`，把工具移到有足够空间的 NTFS 或 exFAT 盘。已有独立副本时留空游戏路径 |
 
-### Tailscale 与代理
+<a id="title"></a>
+## 手机黑屏或只有原版标题
 
-在电脑端运行一次 `tailscale ping <手机的 Tailscale IPv4>`，将尖括号及其内容替换为手机地址。首包经中继可能是正常的。若切网后显示在线却收不到回应，固定一条网络后重新连接。允许 Tailscale 在后台联网。[连接说明](https://tailscale.com/docs/reference/connection-types) · [安卓切网记录](https://github.com/tailscale/tailscale/issues/19783)
+**原版本体也黑屏。** 先在原容器恢复原版启动。可参考 [OPPO 设置](SETUP.md#android)。先让游戏进标题，再装联机包。
 
-电脑同时用 v2rayN TUN 时，先确认手机地址走 Tailscale。我们的电脑在规则模式下把 `tailscaled.exe` 的 UDP 设为直连，并对本机源端口 41641 设置了 CS4 标记。标记会覆盖同端口其他隧道流量，效果取决于网络设备。此工具不修改系统网络、代理或防火墙。没有证据表明这些设置能解决游戏崩溃。[多 VPN 说明](https://tailscale.com/docs/reference/faq/other-vpns) · [Tailscale 端口](https://tailscale.com/docs/reference/faq/firewall-ports)
+**只有原版标题或提示服务器登录失败。** 点取消，先找标题上的 `Seamless Co-op v0.1.1`。看不到版本号时按顺序查这三处。
+
+1. 在 `DarkSoulsIII.exe` 同一层找 `SeamlessInit.asi`。缺少它通常是解压时多了一层目录，或者拿了电脑端文件。
+2. 盖世入口选手机包里的 `ds3sc_launcher.exe`。临时加启动参数 `--check` 运行一次，查看同目录的 `GameHub-check.txt`。`Missing files: 0` 表示文件在位。**检查完清空启动参数。**
+3. `dinput` 和 `dinput8` 设为优先原装，重新启动。看 `SeamlessInit.log` 最近一次记录。应依次出现 `modengine_ext_init returned 1` 和 `extension present 1`。没有新记录时先核对容器、入口和 DLL 设置。
+
+<a id="room"></a>
+## 能开房，搜不到对方
+
+1. 看两端标题上的游戏版本和无缝版本。确认 `Phone.zip` 来自这台电脑当前的配对目录。手机用结晶吊坠，电脑用石质吊坠。
+2. 各自打开 `steam_settings\custom_broadcasts.txt`，里面应写对方的地址。换网时按[地址变更](SETUP.md#add-phone)更新。两人端口都为 `47584`，身份不同，密码一致。
+3. 异地联机时，在电脑运行一次 `tailscale ping <手机地址>`，用手机 Tailscale IPv4 替换尖括号部分。首包可能经过中继。切网后一直超时就固定网络重连，并允许手机 Tailscale 在后台联网。[连接方式](https://tailscale.com/docs/reference/connection-types) · [安卓切网记录](https://github.com/tailscale/tailscale/issues/19783)
+
+### 画面卡住或中途断开
+
+游戏进程退出时先核对崩溃时间。若房间还在而画面停止，查手机 `DS3Diag` 中是否有 `VK_ERROR_DEVICE_LOST`。若两端游戏仍在运行，再核对上述网络步骤。单凭断开提示无法定位原因。另有 VPN 或代理时，确认手机地址走 Tailscale。[多 VPN 说明](https://tailscale.com/docs/reference/faq/other-vpns)
+
+### 看不到原来的角色
+
+先别重新配对。找回上次的游戏目录、盖世容器和 `LANProfile`。检查电脑 `.u25`、手机 `.m58` 各自的存档备份。最初的 `Phone.zip` 不包含后续游戏进度。
 
 <a id="english"></a>
 # Troubleshooting
 
-[English README](../README.en.md)
+[Installation guide](SETUP.en.md)
 
-Start with the last step that worked. Network reachability, lobby membership and synchronized movement are three separate checks.
+## Pair creation failed
 
-| Symptom | Try this |
+| Message | What to try |
 | --- | --- |
-| Missing or mismatched files | Extract dependencies separately. Run `.\Prepare.ps1 -CheckOnly` and compare `Get-FileHash` output to [parts.csv](../parts.csv). Keep both same-name DLLs. |
-| Black screen without mods | Verify the untouched installation first. Check the graphics driver, translator and container. |
-| Vanilla title | Check the phone overlay and Native DLL settings. In the latest session of `SeamlessInit.log`, look for `modengine_ext_init returned 1` followed by `extension present 1`. |
-| Missing phone files | Launch the phone starter once with `--check`. Read `GameHub-check.txt` in the game directory. It checks file presence only. Clear the launch arguments before playing. |
-| Missing characters | Restore the original container, profile and matching save extension. Avoid creating more identities. |
-| No lobby | Match versions, password and port 47584. Use different local IDs. Check the other device's address in `custom_broadcasts.txt`. |
-| Frozen picture, lobby still visible | Check `DS3Diag` for `VK_ERROR_DEVICE_LOST`. We saw this on the OPPO. Back up saves and retry with known working graphics settings. |
+| Missing or mismatched Seamless files | Select the complete Dark Souls III Seamless Co-op **0.1.1** ZIP. A launcher alone is insufficient. |
+| Loader, Bridge or Goldberg download failed | Follow [offline setup](SETUP.en.md#offline) for the named component. Remove corrupt archives from `parts` before retrying. |
+| Address error | Enter two different private IPv4 addresses without ports. Check the detected PC network. |
+| Copy failed | Quit the game. Select the original executable and use an NTFS or exFAT drive with enough space. Leave the game field blank if you already have a separate copy. |
 
-### Tailscale and other VPNs
+## Black screen or vanilla title
 
-Run `tailscale ping <phone-ip>` once from Windows, replacing the placeholder with the phone's Tailscale IPv4. The first packet can use a relay. If a network change leaves the device online but unreachable, reconnect on a single network. Allow Tailscale to run in the background. [Connection types](https://tailscale.com/docs/reference/connection-types) · [Android report](https://github.com/tailscale/tailscale/issues/19783)
+If the original game also fails to launch, restore the original GameHub entry first. See [OPPO settings](SETUP.en.md#android). If you see the regular server login prompt, cancel it and look for `Seamless Co-op v0.1.1`. If the mod version is missing, check in order.
 
-When using v2rayN TUN, check the route to the phone first. Our PC used a direct UDP rule for `tailscaled.exe` in rule mode and a CS4 mark on source port 41641. This also marks unrelated tunnels using the same port. Network equipment can ignore it. The kit leaves host networking, proxies and firewall rules alone. We have no evidence that either setting prevents game crashes. [VPN coexistence](https://tailscale.com/docs/reference/faq/other-vpns) · [Tailscale ports](https://tailscale.com/docs/reference/faq/firewall-ports)
+1. Look for `SeamlessInit.asi` beside `DarkSoulsIII.exe`. Check for an extra directory level or a PC launcher on the phone.
+2. Set the GameHub entry to the phone's `ds3sc_launcher.exe`. Run it once with `--check`. Read `GameHub-check.txt` in the same directory. `Missing files: 0` confirms file presence. **Clear the launch arguments** before playing.
+3. Prefer Native for `dinput` and `dinput8`, then relaunch. In the latest session in `SeamlessInit.log`, look for `modengine_ext_init returned 1` followed by `extension present 1`. No new log usually means the adapter never loaded.
+
+## Can't find the host
+
+Check both title screens. Use `Phone.zip` from the PC's current pair. Host with the Crystalline Pendant and join with the Stone Pendant. Each `steam_settings\custom_broadcasts.txt` should contain the other player's address. Both players use port `47584`, separate identities and the same password.
+
+For remote sessions, run `tailscale ping <phone-ip>` once on Windows, replacing the placeholder with the phone's Tailscale IPv4. A relay on the first packet is normal. Reconnect after changing networks and allow Tailscale to run in the background. [Connection types](https://tailscale.com/docs/reference/connection-types) · [Android network changes](https://github.com/tailscale/tailscale/issues/19783)
+
+## Freeze or disconnect
+
+If a process exited, check the crash time. If the picture froze while the lobby stayed up, check `DS3Diag` for `VK_ERROR_DEVICE_LOST`. If both processes are running, check connectivity and confirm the phone route uses Tailscale. [Other VPNs](https://tailscale.com/docs/reference/faq/other-vpns)
+
+## Missing characters
+
+Reuse the previous game folder, GameHub container and `LANProfile`. Check your `.u25` PC or `.m58` phone backup before creating a new pair. The original `Phone.zip` contains the initial setup only.

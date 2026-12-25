@@ -1,46 +1,61 @@
-[Back to the README](../README.en.md) · [简体中文](SETUP.md)
+[Home](../README.en.md) · [简体中文](SETUP.md) · [Troubleshooting](TROUBLESHOOTING.md#english)
 
-# Play your first session
+# Host on Android and join from Windows
 
-You need a Windows PC and an Android phone that can already run Dark Souls III in GameHub. Confirm that each installation reaches the title screen. Back up both saves and game directories. Work on copies.
+One person prepares both players' files on Windows. If your friend already sent you `Phone.zip`, skip to [GameHub setup](#android).
 
-## 1. Get the tools and dependencies
+## Before you start
 
-Download `DS3-GameHub-Coop-win-x64.zip` and `SHA256SUMS` from [Releases](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest). Compare the output of `Get-FileHash .\DS3-GameHub-Coop-win-x64.zip` against the checksum, then extract the ZIP. Run all commands from the extracted directory.
+Check that both licensed copies reach the original title screen with App Ver. **1.15.2** and Regulation Ver. **1.35**. Quit both games and back up the game directories and saves. Keep the GameHub container that already works on the phone.
 
-Create a `parts` directory here. Extract each dependency into a separate subdirectory. Two of them ship a file named `steam_api64.dll`. Keep both original filenames.
+Use the LAN IPv4 of each device at home. For remote play, make sure both devices can see each other in [Tailscale](https://tailscale.com/download) and use their Tailscale addresses. Enter four numbers separated by dots, without the port. Check the suggested PC address if you have more than one network.
 
-| Component | Files to place under `parts` |
+## Create a pair
+
+1. On 64-bit Windows with .NET Framework 4.8, put [DS3Coop.exe](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/DS3Coop.exe) in an empty folder, for example `D:\DS3Pair`. The executable is unsigned. Check it against [SHA256SUMS](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/SHA256SUMS).
+2. Download **Seamless Co-op 0.1.1 for Dark Souls III** manually from [Nexus Mods](https://www.nexusmods.com/darksouls3/mods/1895?tab=files). Drop the ZIP into the app.
+3. Choose whether to copy the game using the table below. To find `DarkSoulsIII.exe`, right-click the game in Steam and choose **Manage → Browse local files**. Open `Game`.
+4. Check both addresses. Enable DLC only if both players own and have installed both expansions. Click **Create pair**. The app downloads missing components and verifies the files.
+
+<a id="existing"></a>
+| PC game | Next step |
 | --- | --- |
-| [Seamless Co-op 0.1.1](https://www.nexusmods.com/darksouls3/mods/1895?tab=files) | Extract the archive. Keep the PC launcher, `ds3sc.dll`, Crashpad and the English locale. Simplified Chinese is optional. |
-| [Ultimate ASI Loader 10.1.4](https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases/tag/v10.1.4) | Use the x64 `dinput8.dll` build. |
-| [DS3 LAN bridge](https://github.com/DaughterOfMars/ds3-seamless-splitscreen/tree/b24e372922edc747074d087a8b555425104060bc/prebuilt) | Take `steam_api64.dll` and `steamclient64.dll` from `prebuilt` at commit `b24e372`. |
-| [Goldberg 475342f0](https://mr_goldberg.gitlab.io/goldberg_emulator/) | Use the regular x64 `steam_api64.dll` from the archive root. The tool renames the copy during generation. |
+| Selected `DarkSoulsIII.exe` | Allow about 25 GB on the NTFS or exFAT drive containing the tool. The app copies game files into a new folder. Click **Open PC folder** to find the launcher. |
+| Left blank | Back up your separate game copy. Copy the **contents** of `PC\Game` next to its `DarkSoulsIII.exe`. Keep this copy separate from Steam. |
 
-The [manifest](../parts.csv) pins the tested SHA-256 hashes. An upstream update can change them. Look for the corresponding release if a hash differs. Omit `schinese.json` to use English. A mismatched optional file will fail validation. All checks run locally.
+![Windows setup with example LAN addresses and no game copy selected](assets/setup-en.png)
 
-## 2. Generate the profiles
+Click **Show Phone.zip**. Send that archive privately to the phone player. It contains the room password, phone identity and PC address. Keep it out of public uploads and bug reports.
 
-For remote play, join the same [Tailscale network](https://tailscale.com/download) and copy each device's IPv4 address from its client. On a local network, you can use reachable private addresses instead. Keep game ports private.
-
-Replace these LAN examples with your own addresses, or run `.\Prepare.ps1` for interactive prompts.
-
-```powershell
-.\Prepare.ps1 -CheckOnly
-.\Prepare.ps1 -PCAddress 10.0.0.10 -PhoneAddress 10.0.0.11 -OutputDirectory .\Pair-home
-.\Test-Pair.ps1 -Pair .\Pair-home
+```text
+Pair-…/
+  PC/Game/        Windows files
+  Phone.zip       Send this archive to the Android player
+  Phone/Game/     Same files as Phone.zip, ready for USB transfer
 ```
 
-The default profile targets the base game. Append `-BothDlc` to the generation command only when both players own and have installed both expansions. Use `-Parts D:\MyParts` to read files from another location. Choose a new output directory.
+<a id="android"></a>
+## GameHub setup
 
-## 3. Launch each copy
+1. Quit the game. Back up the phone game folder and saves. Extract `Phone.zip` next to `DarkSoulsIII.exe`. Confirm you have a backup before replacing files.
+2. Check the layout below. If the archive tool created an extra `Phone` folder, move its contents up one level.
+3. Edit the entry that already launches the game in GameHub. Set the startup program to **`ds3sc_launcher.exe`** in that folder. Use the game folder as the working directory. Leave arguments blank.
+4. Set `dinput` and `dinput8` to prefer **Native** in the container's DLL settings. Keep the graphics and translation settings that worked with the original game.
+5. Look for **Seamless Co-op v0.1.1** on the title screen. If you only see the usual login option, check [Troubleshooting](TROUBLESHOOTING.md#english).
 
-1. Leave Steam signed in on Windows. Copy the contents of `Pair-home\PC\Game` next to `DarkSoulsIII.exe` in your PC game copy.
-2. Transfer the contents of `Pair-home\Phone\Game` to the corresponding directory on the phone. Check for `SeamlessInit.asi`. Keep the PC and phone launchers separate.
-3. In the existing GameHub container, select `ds3sc_launcher.exe`, set the working directory to the game folder and leave arguments blank. Set `dinput` and `dinput8` to prefer Native.
-4. Run the PC's own `ds3sc_launcher.exe`. Check the mod version on both title screens before choosing characters.
+```text
+DARK SOULS III/
+  DarkSoulsIII.exe
+  ds3sc_launcher.exe
+  dinput8.dll
+  SeamlessInit.asi
+  SeamlessCoop/ds3sc.dll
+  LANProfile/settings/
+  steam_settings/
+```
 
-We used the following settings on the OPPO Find N2. Use drivers that already work with your GPU.
+<details>
+<summary>OPPO Find N2 settings used during testing</summary>
 
 | GameHub 6.3.2 | Setting |
 | --- | --- |
@@ -49,16 +64,39 @@ We used the following settings on the OPPO Find N2. Use drivers that already wor
 | Display | 1280 × 720, low in-game graphics |
 | Device-specific environment | `TU_DEBUG=noconform` |
 
-## 4. Meet and save
+Use settings that work with your GPU. We encountered a Vulkan device loss on the OPPO.
+</details>
 
-Rest at the first bonfire in the Cemetery of Ash to obtain the items. Host with the purple crystal pendant on the phone and join with the grey stone pendant on the PC. Move both characters in the same area. Check what the other player sees on each screen.
+## Join the host
 
-Guest progress sync is enabled. Invasions are disabled. Use the rusted pendant to disconnect, then save and exit through the game menu. Keep the container, `LANProfile` and a private backup of `Pair-home`. Saves use `.u25` on the PC and `.m58` on the phone. Keep these files separate from vanilla saves and official multiplayer.
+Sign in to Steam and run `ds3sc_launcher.exe` in the PC copy. The PC uses the upstream launcher. The phone uses the GameHub adapter. Keep each launcher on its own device.
+
+Rest at the first bonfire in the Cemetery of Ash with a new character. On Android, use the purple **Crystalline Pendant**. On Windows, use the grey **Stone Pendant**. Meet at the same bonfire and take turns moving. Check that each player can see the other move.
+
+Guest progress sync is on. Invasions are off. Use the **Rusted Pendant** to disconnect, then save and quit from the menu. Keep the original launchers, GameHub container and `LANProfile`. Back up saves separately. They use `.u25` on Windows and `.m58` on Android.
+
+<a id="offline"></a>
+## Offline setup
+
+Click **Open parts** and supply the component named in the error. Leave downloads on for the rest. For a fully offline run, supply all four groups and uncheck downloads.
+
+| Name | Get | Put under `parts` |
+| --- | --- | --- |
+| Seamless | [Seamless Co-op 0.1.1](https://www.nexusmods.com/darksouls3/mods/1895?tab=files) | Use the original ZIP or select it in the app. |
+| Loader | [Ultimate ASI Loader 10.1.4 x64](https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases/download/v10.1.4/Ultimate-ASI-Loader-NoPDB_x64.zip) | `Ultimate-ASI-Loader-NoPDB_x64.zip` |
+| Bridge | [steam_api64.dll](https://raw.githubusercontent.com/DaughterOfMars/ds3-seamless-splitscreen/b24e372922edc747074d087a8b555425104060bc/prebuilt/steam_api64.dll) and [steamclient64.dll](https://raw.githubusercontent.com/DaughterOfMars/ds3-seamless-splitscreen/b24e372922edc747074d087a8b555425104060bc/prebuilt/steamclient64.dll) | Place both in `parts\Bridge`. |
+| Goldberg | [Build 475342f0](https://gitlab.com/Mr_Goldberg/goldberg_emulator/-/jobs/4247811310/artifacts/download) | Keep the ZIP intact. The app selects the regular x64 build. |
+
+You can extract each project to a separate folder. Bridge and Goldberg both include `steam_api64.dll`. Keep them apart. The app checks each component against [parts.csv](../parts.csv). The optional Chinese translation falls back to English when missing.
 
 <a id="add-phone"></a>
-## 5. Add a phone without replacing the PC profile
+## Existing pairs
 
-Start with a PC configured by this kit. Point `$pc` at its actual game directory. Include `-BothDlc` again if the original pair used it.
+**Continue playing.** Click **Previous pair** to find your files. Keep your current launchers and identities if you used an older release. Creating a new pair assigns new identities and a new password.
+
+**Change an address.** Quit the game. Back up `steam_settings\custom_broadcasts.txt`. If the phone address changed, update the PC file. If the PC address changed, update the phone file. Keep one peer per line and leave both identities and the password alone.
+
+**Add another phone.** Extract the [full toolkit](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/DS3-GameHub-Coop-win-x64.zip). Extract the four dependencies into separate folders under `parts`. In the toolkit folder, run the commands below with your own path and addresses. Add `-BothDlc` to the first script if the original pair uses both expansions.
 
 ```powershell
 $pc = 'D:\DS3-Coop\Game'
@@ -66,8 +104,9 @@ $pc = 'D:\DS3-Coop\Game'
 .\Test-Pair.ps1 -Pair .\Pair-next -ExistingPC $pc
 ```
 
-Give the new phone its own `Phone\Game` folder. Exit the PC game. Back up `steam_settings\custom_broadcasts.txt` and replace only that file with the copy under `PC-network-only\Game`. The new list retains existing peers. To change an existing phone's address, edit its entry instead of regenerating its identity.
+Copy the contents of `Pair-next\Phone\Game` to the new phone. Back up the PC address file, then install the replacement under `Pair-next\PC-network-only\Game`. This preserves the previous peer list. Three-player sessions remain untested.
 
-## Restore your setup
+<a id="restore"></a>
+## Restore the original game
 
-Exit the game and keep backups of your mod saves and identities. Switch back to the untouched copy or restore the original game directory. Removing individual DLLs can leave replaced files behind. See [troubleshooting](TROUBLESHOOTING.md#english) for common symptoms.
+Quit the game. Launch the original PC installation through Steam. On the phone, restore the backed-up game folder and previous DLL settings. Point GameHub back to `DarkSoulsIII.exe`. Retain co-op saves for future play. Never rename them to `.sl2` for official multiplayer.

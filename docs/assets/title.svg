@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="184" viewBox="0 0 1120 184" role="img" aria-labelledby="heading">
+  <title id="heading">DS3 GameHub Co-op</title>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".25">
+      <stop stop-color="#0e1519"/><stop offset=".68" stop-color="#1b3037"/><stop offset="1" stop-color="#10191d"/>
+    </linearGradient>
+    <radialGradient id="light"><stop stop-color="#fac97f" stop-opacity=".35"/><stop offset="1" stop-color="#efaa64" stop-opacity="0"/></radialGradient>
+    <pattern id="marks" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <path stroke="#a4a08d" opacity=".05" d="M1 0V6"/>
+    </pattern>
+    <g id="spire">
+      <path d="M-9 0v-48h-3v-4h4l5-16 3-32 3 32 5 16h4v4H9V0Z"/>
+      <path stroke="#ab9062" stroke-width="1" d="M-8-48h15M-4-38v11M0-41v14M4-38v11" fill="none"/>
+    </g>
+    <g id="star">
+      <circle r="123" stroke="#cda86c" opacity=".42"/>
+      <circle r="116" stroke="#d4af6d" stroke-dasharray="1 5" stroke-width="7" opacity=".4"/>
+      <circle r="88" stroke="#e1b578" opacity=".55"/>
+      <circle r="55" stroke="#ceab72"/>
+      <circle r="51" stroke="#ceab72" stroke-dasharray="1 3"/>
+      <path d="M-180 0H180M0-160V160M-100-100 100 100M-100 100 100-100" opacity=".42" stroke="#d4b990"/>
+      <path stroke="#ebc78c" d="M0-88 32 0 0 88-32 0ZM0-55 19 0 0 55-19 0ZM-88 0 0-23 88 0 0 23Z"/>
+      <path d="M-8 0 0-19 8 0 0 19Z" fill="#f9d89e" stroke="#ffc57a"/>
+      <path d="M-135 0l12-6 12 6-12 6ZM111 0l12-6 12 6-12 6Z" fill="#ddbe83"/>
+    </g>
+  </defs>
+  <path fill="url(#night)" d="M0 0H1120V184H0Z"/>
+  <path fill="url(#marks)" d="M0 0H1120V184H0Z"/>
+  <path d="M408 184 541 142 595 149 695 88 749 101 815 79 903 121 1017 72 1120 40V184Z" fill="#273b40"/>
+  <g fill="#17262b">
+    <use xlink:href="#spire" transform="translate(676 157) scale(.65 .78)"/>
+    <use xlink:href="#spire" transform="translate(706 160) scale(1.15 1.32)"/>
+    <use xlink:href="#spire" transform="translate(733 168) scale(.9 1.07)"/>
+    <use xlink:href="#spire" transform="translate(1033 142) scale(1.3 .9)"/>
+    <use xlink:href="#spire" transform="translate(1086 150) scale(1.7 1.6)"/>
+    <path d="M518 184 651 129 680 129 691 105 717 105 717 128 821 158 955 132 1003 145 1081 80 1120 118V184Z"/>
+  </g>
+  <path fill="#0e181d" d="M440 184 630 152 760 146 865 168 995 139 1061 107 1120 87V184Z"/>
+  <circle cx="876" cy="92" r="113" fill="url(#light)"/>
+  <use xlink:href="#star" x="876" y="92" fill="none"/>
+  <g fill="#efd29d" opacity=".8">
+    <circle cx="107" cy="32" r="1"/><circle cx="725" cy="42" r="1.3"/><circle cx="644" cy="82" r="1"/>
+    <circle cx="564" cy="113" r="1"/><circle cx="770" cy="71" r="1.4"/><circle cx="1020" cy="33" r="1.1"/>
+  </g>
+  <path stroke="#bd9f70" fill="none" stroke-width="1" d="M18 47V17H52M1068 17H1102V47M18 137V167H52M1068 167H1102V137"/>
+  <text x="54" y="100" fill="#fff2d7" font-size="56" font-family="Georgia,'Times New Roman',serif">DS3 GameHub Co-op</text>
+  <path d="M58 130H95M106 126l4 4-4 4-4-4Z" fill="#e8be80" stroke="#e8be80"/>
+  <text x="125" y="135" fill="#ecc686" font-family="Consolas,monospace" font-size="15" letter-spacing="3">WINDOWS  /  ANDROID</text>
+</svg>

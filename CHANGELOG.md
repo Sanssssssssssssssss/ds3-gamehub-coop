@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.0](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/tag/v0.2.0)
+
+[下载 DS3Coop.exe / Download for Windows](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/download/v0.2.0/DS3Coop.exe)
+
+在 Windows 上选取无缝 ZIP，核对两端地址即可生成手机包。支持联网获取组件、离线导入、可选电脑副本和打开上次配对。已有 0.1.0 配对可以继续用，保留原入口和原身份。
+
+Drop the original Seamless ZIP into the Windows app and check both addresses to create Phone.zip. Fetch components or use local files. The app can copy the PC game to a new folder and open a previous pair. Existing 0.1.0 players can keep their launchers and profiles.
+
 ## [0.1.0](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/tag/v0.1.0)
 
 ### 首次发布

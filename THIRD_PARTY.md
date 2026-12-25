@@ -1,8 +1,8 @@
 # Third-party components / 第三方组件
 
-The release ZIP contains the project tools, native builds, sources and documentation. Obtain these dependencies separately. Their original terms apply. The pinned file list is in [parts.csv](parts.csv).
+The app embeds our launcher, ASI adapter, templates and manifest. Supply the game and Seamless Co-op. With downloads enabled, the app fetches the loader and LAN components from their upstream projects. Their original terms apply. The pinned file list is in [parts.csv](parts.csv).
 
-发布包只含本项目的工具、编译产物、源码和文档。第三方组件由用户自行取得，遵循原作者的条款。项目与以下作者及发行商没有隶属关系。
+桌面工具内含自编译的启动器、适配器、配置模板和清单。玩家自备游戏和无缝 Mod。勾选下载后工具从上游获取加载器和局域网组件。项目与以下作者及发行商没有隶属关系。
 
 | Project | Role |
 | --- | --- |
@@ -14,4 +14,4 @@ The release ZIP contains the project tools, native builds, sources and documenta
 | [me3 discussion](https://github.com/garyttierney/me3/discussions/118) | Reference for the extension initialization contract. |
 | [Tailscale](https://tailscale.com/download) | Optional connectivity between private networks. |
 
-The names of the game and of the third-party tools identify compatibility. The cover is an original AI-generated illustration. It contains no gameplay screenshots.
+The names of the game and of the third-party tools identify compatibility. The bridge illustration was generated for this project. Setup screenshots show the actual Windows interface with example addresses.

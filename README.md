@@ -1,62 +1,44 @@
-**简体中文** · [English](README.en.md)
+<h1><img src="docs/assets/title.svg" width="100%" alt="DS3 GameHub Co-op"></h1>
 
-<img src="./docs/assets/bridge.webp" width="100%" alt="桌面显示器和横屏手机之间，一座石桥连接两位在营火旁会合的旅人">
+[English](README.en.md) · [安装指南](docs/SETUP.md) · [常见问题](docs/TROUBLESHOOTING.md) · [更新记录](CHANGELOG.md)
 
-# DS3 GameHub Co-op
+《黑暗之魂 3》无缝联机的 GameHub 适配工具。安卓手机用盖世游戏开房，Windows 电脑加入。同一局域网可以直连，异地用 Tailscale。
 
-在安卓手机上开房，让 Windows 电脑上的朋友加入你的《黑暗之魂 3》世界。游戏在手机的盖世游戏（GameHub）中本地运行。两人可以在同一局域网组队，也可以通过 Tailscale 异地联机。
+**[下载 DS3Coop.exe](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/DS3Coop.exe)**　[下载无缝联机 0.1.1](https://www.nexusmods.com/darksouls3/mods/1895?tab=files)　[手机教程](https://sanssssssssssssssss.github.io/ds3-gamehub-coop/?role=phone#play)
 
-[下载 Windows 工具包](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/DS3-GameHub-Coop-win-x64.zip) · [安装指南](docs/SETUP.md) · [双端操作卡](https://sanssssssssssssssss.github.io/ds3-gamehub-coop/) · [故障排查](docs/TROUBLESHOOTING.md)
+在 Windows x64 上运行。工具会从 GitHub 和 GitLab 下载其余组件，约 20 MB。[离线安装](docs/SETUP.md#offline) · [校验值](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/SHA256SUMS)
 
-[![Windows CI](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/actions/workflows/ci.yml)
-[![GitHub Release](https://img.shields.io/github/v/release/Sanssssssssssssssss/ds3-gamehub-coop)](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest)
-[![License](https://img.shields.io/badge/license-MIT-356555)](LICENSE)
+## 第一次安装
 
-## 🧭 开始之前
+两边各自准备一份有授权的游戏，先确认都能进入标题画面，再退出并备份存档。左上角应显示应用版本 **1.15.2**、规则 **1.35**。电脑需要登录 Steam。手机要有能运行本体的盖世游戏容器。
 
-**先确认电脑和手机都能进入原版标题画面。** 如果手机仍然黑屏，先检查容器和图形驱动。
+1. 在电脑上新建一个空文件夹，把 `DS3Coop.exe` 放进去，双击打开。
+2. 拖入无缝联机 ZIP。点「选择游戏」，选中原版的 `DarkSoulsIII.exe`。独立副本会保存在工具所在的文件夹，约需 25 GB。[已有独立副本](docs/SETUP.md#existing)
+3. 填两台设备的 IPv4。异地联机时，两边都填 Tailscale 里的地址。点「生成联机包」。
 
-- 两端各自准备可用的授权游戏副本，版本 **1.15.2**，规则 **1.35**。实测使用 Seamless Co-op **0.1.1**，电脑保持 Steam 在线。
-- 准备一份独立的游戏目录，备份存档。下载包提供手机启动器、ASI 适配器和配置工具。游戏、无缝本体和网络组件请从[上游项目](docs/SETUP.md)取得。
-- 在 Windows 上解压工具包。用 PowerShell 5.1 或 7 打开解压目录。GitHub 自动生成的 Source code 压缩包需要[先编译](CONTRIBUTING.md)。
+<img src="docs/assets/setup-zh.png" width="610" alt="Windows 联机工具，已选无缝 ZIP，使用示例局域网地址，只生成 Mod 文件">
 
-## ⚡ 第一次联机
+图中留空了「电脑游戏」，适用于已经备好副本的玩家。请换成自己的地址。
 
-**1. 检查依赖。** 把[四组组件](docs/SETUP.md)分别解压到 `parts` 的子目录。工具会按 SHA-256 识别文件，可以保留原来的目录结构。
+## 进房
 
-```powershell
-.\Prepare.ps1 -CheckOnly
-```
+工具会新建 `Pair-日期-时间` 文件夹。**只把里面的 `Phone.zip` 私发给手机玩家。** 房间密码已配好。
 
-**2. 生成配置。** 按提示依次输入电脑、手机的内网 IPv4。两台设备都拥有并安装了两部 DLC 时，在命令末尾加 `-BothDlc`。
+| | 手机开房 | 电脑加入 |
+| --- | --- | --- |
+| 安装 | 备份后把 `Phone.zip` 解压到手机的 `DarkSoulsIII.exe` 旁 | 选择了游戏就直接打开 `PC\Game`。留空时先把其中的文件复制到独立副本 |
+| 启动 | 原盖世容器选 `ds3sc_launcher.exe`，`dinput` 和 `dinput8` 优先原装 | 登录 Steam，双击电脑副本里的 `ds3sc_launcher.exe` |
+| 用道具 | 先用紫色 **结晶吊坠** | 再用灰色 **石质吊坠** |
 
-```powershell
-.\Prepare.ps1
-```
-
-**3. 分别复制。** 打开生成的 `Pair-…` 目录，把下表对应文件夹里的内容复制到各自 `DarkSoulsIII.exe` 旁。两个启动器同名，作用不同。
-
-| 设备 | 从哪里复制 | 进入游戏后 | 联机存档 |
-| --- | --- | --- | --- |
-| 手机 | `Phone/Game/` | 从盖世启动，使用紫色结晶吊坠开房 | `.m58` |
-| 电脑 | `PC/Game/` | 从独立目录启动，使用灰色石质吊坠加入 | `.u25` |
-
-两端都选 `ds3sc_launcher.exe`。标题应显示 **Seamless Co-op v0.1.1**。新角色先在灰烬墓地第一个篝火休息，再使用吊坠。到同一区域，确认两人都能看到对方走动。
+两边标题都应显示 **Seamless Co-op v0.1.1**。新角色先在灰烬墓地第一个篝火坐一下。进房以后走到同一地点，两边都能看到对方移动就可以继续了。
 
 > [!IMPORTANT]
-> 再次联机直接使用原入口。重新生成会创建新身份和房间密码。请私下保管 `Pair-…`，给朋友只发对应设备的文件夹。[给现有电脑加一台手机](docs/SETUP.md#add-phone)
+> 下次直接用原来的两个启动器。重新生成会换身份和密码，可能看不到已有角色。电脑联机档用 `.u25`，手机用 `.m58`。保留原容器和 `LANProfile`，联机档请勿带回官方联机。
 
-## 📱 已验证的组合
+[手机只有普通标题](docs/TROUBLESHOOTING.md#title) · [搜不到房间](docs/TROUBLESHOOTING.md#room) · [新增手机或换地址](docs/SETUP.md#add-phone) · [恢复原版](docs/SETUP.md#restore)
 
-| 手机 | 实机结果 |
-| --- | --- |
-| OPPO Find N2 | 手机开房，电脑加入。两端同场，玩家确认动作同步。 |
-| Xiaomi 17 Pro Max | 无缝标题正常，电脑加入后房间显示两名玩家。 |
+## 兼容性
 
-记录来自原始适配器。新版增加启动前检查，已验证编译和离线配对，仍需双机长时间测试。OPPO 曾出现 Vulkan 设备丢失，异地联机也出现过中断。[版本与测试范围](docs/VERIFICATION.md)
+这是独立的 GameHub 适配器。原始版本在 OPPO Find N2 上验证了同场动作同步，在 Xiaomi 17 Pro Max 上确认了两人入房。v0.2.0 增加 Windows 配置工具，已验证下载、配包和文件检查，尚未使用新包重做双机联机。[测试记录与限制](docs/VERIFICATION.md)
 
-## 🧰 项目内容
-
-[手机适配器分支](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/tree/mod/gamehub) · [原始基线](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/tree/gamehub-baseline) · [编译与测试](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
-
-这是独立的社区适配项目。`SeamlessInit.asi` 调用已有的插件入口，`Prepare.ps1` 为两端生成配套配置。原版 Seamless Co-op 由 LukeYui 维护。本项目代码采用 [MIT 许可证](LICENSE)，[第三方组件](THIRD_PARTY.md)按各自许可使用。
+[适配器源码](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/tree/mod/gamehub/src) · [原始版本](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/tree/gamehub-baseline) · [编译与测试](CONTRIBUTING.md) · [MIT](LICENSE) · [第三方组件](THIRD_PARTY.md)

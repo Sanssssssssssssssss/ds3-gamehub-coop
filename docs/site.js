@@ -1,49 +1,69 @@
-const langSwitch = document.querySelector('#lang')
-const feedback = document.querySelector('#feedback')
-const artwork = document.querySelector('.cover img')
-const label = artwork.alt
-let english = new URLSearchParams(location.search).get('lang') === 'en'
-for (const el of document.querySelectorAll('[data-en]')) {
-  el.dataset.zh = el.textContent
-  if (el.dataset.hrefEn) el.dataset.hrefZh = el.href
+const $ = selector => document.querySelector(selector)
+const params = new URLSearchParams(location.search)
+let english = params.get('lang') === 'en'
+let role = params.get('role') === 'phone' ? 'phone' : 'pc'
+const items = document.querySelectorAll('[data-en]')
+for (const item of items) {
+  item.dataset.zh = item.textContent
+  if (item.dataset.hrefEn) item.dataset.hrefZh = item.href
 }
 function render() {
+  $('#pcIntro').hidden = role !== 'pc'
+  $('#phoneIntro').hidden = role !== 'phone'
   document.documentElement.lang = english ? 'en' : 'zh-CN'
-  document.title = 'DS3 GameHub Co-op · ' + (english ? 'Two-player guide' : '双端操作卡')
-  artwork.alt = english ? 'Two travelers meet on a bridge between a PC and a phone.' : label
-  langSwitch.textContent = english ? '简体中文' : 'English'
-  feedback.textContent = ''
-  for (const el of document.querySelectorAll('[data-en]')) {
-    el.textContent = english ? el.dataset.en : el.dataset.zh
-    if (el.dataset.hrefEn) el.href = english ? el.dataset.hrefEn : el.dataset.hrefZh
+  document.title = 'DS3 GameHub Co-op · ' + (english ? 'Setup guide' : '安装指南')
+  $('#lang').textContent = english ? '简体中文' : 'English'
+  $('#feedback').textContent = ''
+  for (const item of items) {
+    item.textContent = english ? item.dataset.en : item.dataset.zh
+    if (item.dataset.hrefEn) item.href = english ? item.dataset.hrefEn : item.dataset.hrefZh
+  }
+  $('#screen').src = english ? './assets/setup-en.png' : './assets/setup-zh.png'
+  $('#screen').alt = english ? 'Windows app with example LAN addresses' : '电脑配对界面，使用示例内网地址'
+  $('#screenLink').href = $('#screen').src
+  for (const toggle of document.querySelectorAll('[data-panel]')) {
+    const active = toggle.dataset.panel === role
+    toggle.setAttribute('aria-pressed', String(active))
+    document.getElementById(toggle.dataset.panel).hidden = !active
   }
 }
-langSwitch.onclick = () => {
-  english = !english
+function update() {
+  const picker = document.querySelector('.picker')
+  const before = picker.getBoundingClientRect().top
   render()
-  if (location.protocol !== 'file:') history.replaceState(null, '', '?lang=' + (english ? 'en' : 'zh'))
+  if (before < 80) window.scrollBy(0, picker.getBoundingClientRect().top - before)
+  if (location.protocol === 'file:') return
+  const url = new URL(location.href)
+  url.searchParams.set('lang', english ? 'en' : 'zh')
+  url.searchParams.set('role', role)
+  history.replaceState(null, '', url)
 }
-for (const button of document.querySelectorAll('[data-panel]')) {
-  button.onclick = () => {
-    for (const other of document.querySelectorAll('[data-panel]')) {
-      const active = other === button
-      other.setAttribute('aria-pressed', String(active))
-      document.getElementById(other.dataset.panel).hidden = !active
-    }
-  }
+$('#lang').onclick = () => { english = !english; update() }
+for (const toggle of document.querySelectorAll('[data-panel]')) {
+  toggle.onclick = () => { role = toggle.dataset.panel; update() }
 }
-document.querySelector('#copy').onclick = async () => {
-  const command = document.querySelector('#command')
+let timer
+async function copy(value) {
+  const info = $('#feedback')
+  clearTimeout(timer)
   try {
-    await navigator.clipboard.writeText(command.textContent)
-    feedback.textContent = english ? 'Commands copied.' : '命令已复制。'
+    await navigator.clipboard.writeText(value)
+    info.textContent = english ? 'Copied' : '已复制'
+    timer = setTimeout(() => { info.textContent = '' }, 2300)
   } catch {
-    const range = document.createRange()
-    range.selectNodeContents(command)
-    const selection = window.getSelection()
-    selection.removeAllRanges()
-    selection.addRange(range)
-    feedback.textContent = english ? 'Commands selected. Copy the selection.' : '已选中命令，请手动复制。'
+    window.prompt(english ? 'Copy this text' : '请复制以下内容', value)
   }
 }
+$('#copy').onclick = () => copy('ds3sc_launcher.exe')
+$('#share').onclick = () => copy('https://sanssssssssssssssss.github.io/ds3-gamehub-coop/?lang=' + (english ? 'en' : 'zh') + '&role=phone#play')
+function zoom() {
+  $('#preview').src = $('#screen').src
+  $('#preview').alt = $('#screen').alt
+  $('#viewer').showModal()
+}
+$('#zoom').onclick = zoom
+$('#screenLink').onclick = event => {
+  if ($('#viewer').showModal) { event.preventDefault(); zoom() }
+}
+$('#viewer').onclick = e => { if (e.target === $('#viewer')) $('#viewer').close() }
 render()

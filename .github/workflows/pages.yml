@@ -30,7 +30,7 @@ jobs:
         run: |
           mkdir -p _site/assets
           cp docs/index.html docs/site.css docs/site.js _site/
-          cp docs/assets/bridge.webp _site/assets/
+          cp docs/assets/bridge.webp docs/assets/setup-zh.png docs/assets/setup-en.png _site/assets/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

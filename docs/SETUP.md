@@ -1,73 +1,124 @@
-[返回首页](../README.md) · [English](SETUP.en.md)
+[首页](../README.md) · [English](SETUP.en.md) · [故障排查](TROUBLESHOOTING.md)
 
-# 第一次和朋友联机
+# 手机开房，电脑加入
 
-准备一台 Windows 电脑和一部已能用盖世游戏运行《黑暗之魂 3》的安卓手机。两端都要能独立进入标题画面。先备份各自的存档和游戏目录，再在副本里操作。
+只需要一个人在 Windows 上做配对。负责配对的人准备无缝联机原包和两台设备的地址。手机玩家收到 `Phone.zip` 后，可以直接从[手机设置](#android)开始。
 
-## 1. 下载工具和依赖
+## 准备
 
-从 [Releases](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest) 下载 `DS3-GameHub-Coop-win-x64.zip` 和 `SHA256SUMS`。用 `Get-FileHash .\DS3-GameHub-Coop-win-x64.zip` 比对校验值，再解压。以下命令在解压后的工具目录运行。
-
-在工具目录新建 `parts`。为每个项目单独建一个子目录，保留解压后的文件名。两个项目都提供了 `steam_api64.dll`，放在同一目录会互相覆盖。
-
-| 取得组件 | 放入 `parts` 的文件 |
+| 检查 | 需要看到什么 |
 | --- | --- |
-| [Seamless Co-op 0.1.1](https://www.nexusmods.com/darksouls3/mods/1895?tab=files) | 解压完整压缩包。需要电脑启动器、`ds3sc.dll`、Crashpad 和英文语言文件。简体中文文件可选。 |
-| [Ultimate ASI Loader 10.1.4](https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases/tag/v10.1.4) | x64 版本的 `dinput8.dll`。 |
-| [DS3 LAN bridge](https://github.com/DaughterOfMars/ds3-seamless-splitscreen/tree/b24e372922edc747074d087a8b555425104060bc/prebuilt) | 固定提交 `b24e372` 的 `prebuilt` 目录，包含 `steam_api64.dll` 和 `steamclient64.dll`。 |
-| [Goldberg 475342f0](https://mr_goldberg.gitlab.io/goldberg_emulator/) | 原项目的 Windows x64 常规构建，取压缩包根目录的 `steam_api64.dll`。工具复制时自动改名。 |
+| 游戏 | 两端的原版都能进标题，版本 1.15.2，规则 1.35。手机上已用盖世游戏运行过这份游戏 |
+| 电脑 | 64 位 Windows、.NET Framework 4.8、已登录的 Steam。工具需要一个可写的本地文件夹 |
+| 备份 | 保留游戏原目录、当前存档和盖世游戏原容器。开始复制前退出两端游戏 |
+| 地址 | 同一局域网用各自的内网 IPv4。异地先让两台设备在 [Tailscale](https://tailscale.com/download) 里互相可见，再从客户端复制地址 |
 
-[依赖清单](../parts.csv)列出了每份文件的 SHA-256。当前只接受实测版本。若上游的最新包已变，按清单核对旧版。缺少可选的 `schinese.json` 时使用英文，版本不匹配时请移出错误文件。工具只在本地读文件。
+异地时两边通常都是 `100.` 开头的地址。填四段数字，不加端口。手机和电脑应使用同一种网络。已经填写的电脑地址来自本机网卡，使用多条网络时请核实。
 
-## 2. 生成一对配置
+## 在电脑上配对
 
-异地联机先让两台设备加入同一个 [Tailscale 网络](https://tailscale.com/download)，从各自客户端读取 IPv4 地址。同一局域网也可以使用相互可达的内网地址。无需把游戏端口映射到公网。
+1. 新建一个空目录，例如 `D:\DS3Pair`。放入 [DS3Coop.exe](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/DS3Coop.exe)。发布版没有代码签名，可先核对 [SHA256SUMS](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/SHA256SUMS)。
+2. 到 [Nexus Mods](https://www.nexusmods.com/darksouls3/mods/1895?tab=files) 下载 **Dark Souls III 的 Seamless Co-op 0.1.1**。选手动下载，保留 ZIP。将它拖进工具窗口。
+3. 按下表决定是否「选择游戏」。在 Steam 库右键游戏，选「管理 → 浏览本地文件」，在 `Game` 文件夹内找到 `DarkSoulsIII.exe`。
+4. 确认电脑和手机地址。双方都拥有并安装两部 DLC 才勾选该项。点「生成联机包」。工具会获取缺少的组件，检查每个文件并生成两套配置。
 
-以下用局域网示例地址。请将它们换成自己的地址，或直接运行 `.\Prepare.ps1` 按提示输入。
+<a id="existing"></a>
+| 「电脑游戏」 | 完成后怎么做 |
+| --- | --- |
+| 选了 `DarkSoulsIII.exe` | 在工具所在盘留足约 25 GB，使用 NTFS 或 exFAT。工具只读源目录，复制本体文件到新目录。点「打开电脑目录」即可找到启动器 |
+| 留空 | 使用事先备好的独立游戏副本。把 `PC\Game` **里面的文件**复制到该副本的 `DarkSoulsIII.exe` 旁。覆盖前先备份。不要直接覆盖 Steam 安装目录 |
 
-```powershell
-.\Prepare.ps1 -CheckOnly
-.\Prepare.ps1 -PCAddress 10.0.0.10 -PhoneAddress 10.0.0.11 -OutputDirectory .\Pair-home
-.\Test-Pair.ps1 -Pair .\Pair-home
+![Windows 配对界面，示例为已有独立副本的情况](assets/setup-zh.png)
+
+生成完成后点「定位 Phone.zip」。把这个压缩包私发给手机玩家。它带有房间密码、手机身份和电脑内网地址。请勿上传到公开网盘、仓库或问题反馈中。
+
+```text
+Pair-…/
+  PC/Game/         电脑端文件
+  Phone.zip        发给手机，在游戏目录解压
+  Phone/Game/      和 Phone.zip 内容相同，方便用 USB 复制
 ```
 
-默认生成基础版配置。双方都拥有并安装两部 DLC 时，给生成命令加 `-BothDlc`。可用 `-Parts D:\MyParts` 指定其他依赖目录。生成位置必须是新目录。
+<a id="android"></a>
+## 手机设置
 
-## 3. 分别启动
+1. 退出游戏。先备份当前游戏目录和存档。解压 `Phone.zip`，把解压出来的文件放到 `DarkSoulsIII.exe` 所在目录。同名文件确认已有备份后再覆盖。
+2. 打开手机文件管理器核对层级。应看到下面列出的文件并排出现。如果解压工具额外建了 `Phone` 文件夹，把里面的内容移出来。
+3. 打开盖世游戏，编辑原来能运行本体的入口。在「选择启动程序」里改选同目录的 **`ds3sc_launcher.exe`**。工作目录选该目录，启动参数留空。
+4. 在容器的 DLL 设置里，把 `dinput` 和 `dinput8` 设为优先原装（Native）。沿用原来能进游戏的驱动和转译设置。
+5. 启动一次。标题应有 **Seamless Co-op v0.1.1**。若只看到原版「登录」，先查[无缝未加载](TROUBLESHOOTING.md#title)。
 
-1. 电脑保持 Steam 登录。把 `Pair-home\PC\Game` 里的内容复制到电脑的游戏副本，和 `DarkSoulsIII.exe` 放在同一层。
-2. 把 `Pair-home\Phone\Game` 里的内容传到手机上对应位置。确认手机这份有 `SeamlessInit.asi`。不要覆盖电脑端的启动器。
-3. 在盖世游戏的同一个容器里选择 `ds3sc_launcher.exe`，工作目录为对应的 Game 目录，启动参数留空。将 `dinput`、`dinput8` 设为优先原装（Native）。
-4. 电脑运行自己那份 `ds3sc_launcher.exe`。两边都看到无缝版本号以后再选角色。
+```text
+DARK SOULS III/
+  DarkSoulsIII.exe
+  ds3sc_launcher.exe
+  dinput8.dll
+  SeamlessInit.asi
+  SeamlessCoop/ds3sc.dll
+  LANProfile/settings/
+  steam_settings/
+```
 
-**OPPO Find N2 的实测设置**见下表。其他 GPU 请沿用能进入游戏的驱动组合。
+<details>
+<summary>OPPO Find N2 实测环境，供原版本体黑屏时参考</summary>
 
-| 盖世游戏 6.3.2 | 选项 |
+| 设置 | 测试值 |
 | --- | --- |
+| 盖世游戏 | 6.3.2 |
 | 兼容层 | Proton 11.0 ARM64X，FEX 20260103 游戏预设，ESync 开 |
 | 图形 | Turnip 24.3.0 R12，DXVK 1.10.3，VKD3D 2.12 |
-| 画面 | 1280 × 720，游戏内低画质 |
-| 该设备的环境变量 | `TU_DEBUG=noconform` |
+| 游戏 | 1280 × 720，低画质 |
+| 环境变量 | `TU_DEBUG=noconform` |
 
-## 4. 确认同场并保存
+其他机型优先使用能运行本体的配置。曾在这台 OPPO 上遇到 Vulkan 设备丢失。
 
-新角色先在灰烬墓地第一个篝火休息。手机用紫色结晶吊坠开房，电脑用灰色石质吊坠加入。两人走到同一地点，分别移动，互相确认。仅能看到房间人数时，还差这一步。
+</details>
 
-默认同步客机进度，关闭入侵。退出时先用锈蚀吊坠断开，再通过游戏菜单保存并退出。保留原容器、`LANProfile` 和两端的 `Pair-home` 备份。电脑联机档后缀为 `.u25`，手机为 `.m58`。不要把联机存档改成原版后缀或用于官方联机。
+## 第一次会合
+
+电脑登录 Steam，运行电脑副本里的 `ds3sc_launcher.exe`。两个启动器同名，电脑用无缝原版启动器，手机用本项目的适配器。不要互换。
+
+| 顺序 | 操作 | 确认 |
+| --- | --- | --- |
+| 1 | 两人分别进自己的角色。新角色在灰烬墓地第一个篝火休息 | 背包出现联机吊坠 |
+| 2 | 手机用紫色「结晶吊坠」 | 手机已开房 |
+| 3 | 电脑用灰色「石质吊坠」 | 进入对方世界 |
+| 4 | 两人到同一篝火，轮流移动 | 双方都能看到对方的动作 |
+
+默认关闭入侵，开启客机进度同步。离开时用「锈蚀吊坠」断开，再从游戏菜单保存退出。下次直接用原来的入口。电脑端存档为 `.u25`，手机为 `.m58`。保留各自的容器、`LANProfile` 和存档。`Phone.zip` 只含最初的配置，游戏进度要另外备份。
+
+<a id="offline"></a>
+## 离线安装
+
+在线生成失败时，先看报错里写的是哪一项。点「打开离线目录」，将缺少的文件放入 `parts`。只需补失败的项，其余项可以继续在线获取。完全离线时放齐下表四组文件，取消勾选下载。
+
+| 报错项 | 取得文件 | 放进 `parts` |
+| --- | --- | --- |
+| Seamless | [无缝联机 0.1.1](https://www.nexusmods.com/darksouls3/mods/1895?tab=files) | 原始 ZIP，也可在窗口选取 |
+| Loader | [Ultimate ASI Loader 10.1.4 x64](https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases/download/v10.1.4/Ultimate-ASI-Loader-NoPDB_x64.zip) | `Ultimate-ASI-Loader-NoPDB_x64.zip` |
+| Bridge | [steam_api64.dll](https://raw.githubusercontent.com/DaughterOfMars/ds3-seamless-splitscreen/b24e372922edc747074d087a8b555425104060bc/prebuilt/steam_api64.dll) 和 [steamclient64.dll](https://raw.githubusercontent.com/DaughterOfMars/ds3-seamless-splitscreen/b24e372922edc747074d087a8b555425104060bc/prebuilt/steamclient64.dll) | 两个文件放进 `parts\Bridge` |
+| Goldberg | [构建 475342f0](https://gitlab.com/Mr_Goldberg/goldberg_emulator/-/jobs/4247811310/artifacts/download) | 完整 ZIP，使用里面的常规 x64 版本 |
+
+也可以分别解压到各自的子目录。Bridge 和 Goldberg 都有 `steam_api64.dll`，不要把两份解压在同一层。工具只接受[文件清单](../parts.csv)中 SHA-256 相符的组件。简体中文文本可选，缺少时使用英文。
 
 <a id="add-phone"></a>
-## 5. 保留电脑角色，再加一台手机
+## 已有配对
 
-以下示例假设电脑已有本工具生成的配置。把 `$pc` 换为对应的游戏副本路径。若原来用了 `-BothDlc`，本次也使用同一选项。
+**继续原角色。** 点「打开上次配对」查看目录。旧版用户保留原有入口和身份即可。重新点「生成联机包」会创建一套新的身份和密码。
+
+**地址变了。** 退出游戏并备份 `steam_settings\custom_broadcasts.txt`。手机地址变了就改电脑上的文件，电脑地址变了就改手机上的文件。每行一个对方地址。保留原身份和密码。
+
+**给原有电脑再加一部手机。** 下载[完整工具包](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/DS3-GameHub-Coop-win-x64.zip)并解压，将四组组件分开解压到 `parts`。从工具包目录运行以下命令，替换示例路径和地址。原来启用了两部 DLC 时，在第一条脚本命令末尾加 `-BothDlc`。
 
 ```powershell
-$pc = 'D:\DS3-Coop\Game'
+$pc = 'D:\DS3Pair\Pair-home\PC\Game'
 .\Prepare.ps1 -ExistingPC $pc -PCAddress 10.0.0.10 -PhoneAddress 10.0.0.12 -OutputDirectory .\Pair-next
 .\Test-Pair.ps1 -Pair .\Pair-next -ExistingPC $pc
 ```
 
-将 `Phone\Game` 交给新手机。电脑只需在游戏退出后备份并替换 `steam_settings\custom_broadcasts.txt`，使用 `PC-network-only\Game` 下对应的文件。新文件保留原有队友。手机换网后需要重新配置地址时，手动更新原来那条地址，继续使用原身份。
+将 `Pair-next\Phone\Game` 中的文件交给新手机。备份电脑的地址文件，再复制 `Pair-next\PC-network-only\Game` 中的地址文件到对应位置。地址文件会保留旧手机的记录，三人同时游戏尚未实测。
 
-## 恢复原状
+<a id="restore"></a>
+## 恢复原版
 
-退出游戏，保留联机档和身份备份。改回导入前的独立目录或还原完整的原目录备份。直接删除几个 DLL 可能留下被覆盖的入口。遇到问题先看[故障排查](TROUBLESHOOTING.md)。
+退出游戏。电脑从 Steam 的原始安装目录启动。手机恢复安装前备份的完整游戏目录，入口改回 `DarkSoulsIII.exe`，恢复之前的 DLL 设置。保留联机存档供下次使用，切勿将它们改成 `.sl2` 进入官方联机。

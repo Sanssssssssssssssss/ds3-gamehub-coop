@@ -1,62 +1,44 @@
-[简体中文](README.md) · **English**
+<h1><img src="docs/assets/title.svg" width="100%" alt="DS3 GameHub Co-op"></h1>
 
-<img src="./docs/assets/bridge.webp" width="100%" alt="Two travelers meet at a campfire on a bridge between a desktop monitor and a phone">
+[简体中文](README.md) · [Setup](docs/SETUP.en.md) · [Troubleshooting](docs/TROUBLESHOOTING.md#english) · [Changelog](CHANGELOG.md)
 
-# DS3 GameHub Co-op
+Host a Dark Souls III Seamless Co-op session on an Android phone running GameHub. Join from a Windows PC on the same LAN, or use Tailscale if you're on different networks.
 
-Play Dark Souls III on an Android phone running GameHub and join the same Seamless Co-op world from a Windows PC. The phone runs the game locally. Connect over a LAN or use Tailscale across networks.
+**[Download DS3Coop.exe](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/DS3Coop.exe)**　[Get Seamless Co-op 0.1.1](https://www.nexusmods.com/darksouls3/mods/1895?tab=files)　[Android guide](https://sanssssssssssssssss.github.io/ds3-gamehub-coop/?lang=en&role=phone#play)
 
-[Download for Windows](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/DS3-GameHub-Coop-win-x64.zip) · [Setup](docs/SETUP.en.md) · [Two-player guide](https://sanssssssssssssssss.github.io/ds3-gamehub-coop/?lang=en) · [Troubleshooting](docs/TROUBLESHOOTING.md#english)
+You need these two files on Windows x64. The app fetches the other components from GitHub and GitLab (about 20 MB). [Offline setup](docs/SETUP.en.md#offline) · [Checksums](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/SHA256SUMS)
 
-[![Windows CI](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/actions/workflows/ci.yml)
-[![GitHub Release](https://img.shields.io/github/v/release/Sanssssssssssssssss/ds3-gamehub-coop)](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest)
-[![License](https://img.shields.io/badge/license-MIT-356555)](LICENSE)
+## Install
 
-## 🧭 Prerequisites
+Each player needs a licensed copy. Start the game on both devices and look for **App Ver. 1.15.2** and **Regulation Ver. 1.35** on the title screen. Quit and back up your saves. Sign in to Steam on the PC. Use a GameHub container that already runs the game on the phone.
 
-**Reach the unmodified title screen on both devices first.** If the phone still shows a black screen, check the container and graphics driver before adding mods.
+1. Put `DS3Coop.exe` in an empty folder on the PC and open it.
+2. Drop in the Seamless Co-op ZIP. Choose **Select game** and point to the original `DarkSoulsIII.exe`. The app makes a separate game copy next to the tool (about 25 GB). [Already have a copy?](docs/SETUP.en.md#existing)
+3. Enter both IPv4 addresses. For remote play, use the Tailscale address of each device. Click **Create pair**.
 
-- Use a licensed copy on each device. We tested game **1.15.2**, regulation **1.35** and Seamless Co-op **0.1.1**, with Steam online on the PC.
-- Work in separate game directories and back up your saves. The ZIP includes the phone launcher, ASI adapter and configuration tools. Supply the game and [third-party components](docs/SETUP.en.md) separately.
-- Extract the release ZIP on Windows. Open PowerShell 5.1 or 7 in the extracted folder. If you downloaded a GitHub source archive, [build the tools](CONTRIBUTING.md) first.
+<img src="docs/assets/setup-en.png" width="610" alt="The Windows app with a Seamless ZIP, example LAN addresses and the optional game copy left blank">
 
-## ⚡ Start a session
+The example shows a player who already has a game copy. Use your own addresses.
 
-**1. Check your files.** Extract the [four dependencies](docs/SETUP.en.md) into separate folders under `parts`. The script checks each file by SHA-256, so you can keep the upstream directory structure.
+## Join a session
 
-```powershell
-.\Prepare.ps1 -CheckOnly
-```
+Open the new `Pair-…` folder. **Send only `Phone.zip` to the phone player in private.** The app has already set a shared password.
 
-**2. Create a pair.** Enter the PC's private IPv4 address first, then the phone's. Add `-BothDlc` only if both players own and have installed both expansions.
+| | Android host | Windows guest |
+| --- | --- | --- |
+| Install | Back up the phone game and extract `Phone.zip` next to `DarkSoulsIII.exe`. | If you selected the game, open `PC\Game`. Otherwise copy its contents into your separate installation. |
+| Launch | In the same GameHub container, prefer Native for `dinput` and `dinput8`. Select `ds3sc_launcher.exe`. | Sign in to Steam and run `ds3sc_launcher.exe` in the PC copy. |
+| In game | Use the purple **Crystalline Pendant** first. | Then use the grey **Stone Pendant**. |
 
-```powershell
-.\Prepare.ps1
-```
-
-**3. Copy the files.** Open the new `Pair-…` directory. Copy the contents of each folder below next to `DarkSoulsIII.exe` on the corresponding device. The two launchers share a filename but perform different jobs.
-
-| Device | Copy from | In game | Save |
-| --- | --- | --- | --- |
-| Phone | `Phone/Game/` | Host with the purple crystal pendant | `.m58` |
-| PC | `PC/Game/` | Join with the grey stone pendant | `.u25` |
-
-Start `ds3sc_launcher.exe` on each device. Look for **Seamless Co-op v0.1.1** on both title screens. With a new character, rest at the first bonfire in the Cemetery of Ash to receive the items. Meet in the same area and check that each player can see the other move.
+Both title screens should show **Seamless Co-op v0.1.1**. With a new character, rest at the first bonfire in the Cemetery of Ash. Meet in the same area and check that each player can see the other move.
 
 > [!IMPORTANT]
-> Reuse these profiles for your next session. Generating a new pair changes both identities and the password. Keep the pair private and share only the folder for your teammate's device. [Add a phone to an existing PC](docs/SETUP.en.md#add-phone)
+> Reuse both launchers next time. Creating a new pair changes the local identities and password. Keep the GameHub container and `LANProfile`. The PC uses `.u25` saves and the phone uses `.m58`. Keep co-op saves away from official multiplayer.
 
-## 📱 Device reports
+[Vanilla title](docs/TROUBLESHOOTING.md#english) · [No lobby](docs/TROUBLESHOOTING.md#english) · [Add a phone or change an address](docs/SETUP.en.md#add-phone) · [Restore the original game](docs/SETUP.en.md#restore)
 
-| Phone | Observed result |
-| --- | --- |
-| OPPO Find N2 | The phone hosted. Both players met in the same area and confirmed synchronized movement. |
-| Xiaomi 17 Pro Max | The mod title appeared. The lobby reported two members after the PC joined. |
+## Compatibility
 
-These sessions used the original adapter. The new preflight build passed offline checks and still needs a sustained two-device test. We saw a Vulkan device loss on the OPPO and a disconnect during a remote session. [Test scope and limitations](docs/VERIFICATION.md#english)
+This is an independent GameHub adapter. Players confirmed synchronized movement on an OPPO Find N2 and a two-member lobby on a Xiaomi 17 Pro Max with the original adapter. We tested downloads, packaging and file checks in the new Windows app. A live session with the v0.2.0 output is still pending. [Test results and limits](docs/VERIFICATION.md#english)
 
-## 🧰 Development
-
-[GameHub branch](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/tree/mod/gamehub) · [Original source](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/tree/gamehub-baseline) · [Build and test](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
-
-This is an independent community project. `SeamlessInit.asi` loads the existing mod through its extension entry point. `Prepare.ps1` creates matching profiles. LukeYui maintains the original Seamless Co-op mod. The [MIT license](LICENSE) covers our code. [Third-party components](THIRD_PARTY.md) retain their own licenses.
+[Adapter source](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/tree/mod/gamehub/src) · [Original adapter](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/tree/gamehub-baseline) · [Building and testing](CONTRIBUTING.md) · [MIT](LICENSE) · [Dependencies](THIRD_PARTY.md)
