@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Compile the x64 launcher and ASI
+      - name: Build the desktop app, x64 launcher and ASI
         shell: pwsh
         run: |
           $vs = & (Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Microsoft Visual Studio\Installer\vswhere.exe') -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
@@ -30,6 +30,9 @@ jobs:
       - name: Pair synthetic fixtures in Windows PowerShell 5.1
         shell: powershell
         run: .\tests\Offline.ps1
+      - name: Exercise desktop pairing, Android ZIP and isolated PC copy
+        shell: powershell
+        run: .\tests\Desktop.ps1
       - name: Package the allowlisted files
         shell: pwsh
         run: .\tools\Package.ps1

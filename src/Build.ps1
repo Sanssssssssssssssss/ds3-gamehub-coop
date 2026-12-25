@@ -15,6 +15,7 @@ try {
     Get-FileHash -LiteralPath 'SeamlessInit.asi','ds3sc_launcher.exe' -Algorithm SHA256 |
         ForEach-Object { '{0}  {1}' -f $_.Hash,(Split-Path -Leaf $_.Path) } |
         Set-Content -LiteralPath 'SHA256SUMS' -Encoding Ascii
+    & (Join-Path $PSScriptRoot 'Desktop\Build.ps1')
 } finally {
     $env:TEMP = $oldTemp
     $env:TMP = $oldTmp

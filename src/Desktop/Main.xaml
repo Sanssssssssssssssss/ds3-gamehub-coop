@@ -1,0 +1,142 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DS3 GameHub Co-op" Width="752" SizeToContent="Height" MinWidth="650"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize" Background="#11171B"
+        Foreground="#F4F2EA" FontSize="14" FontFamily="Segoe UI, Microsoft YaHei UI"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" AllowDrop="True">
+ <Window.Resources>
+  <SolidColorBrush x:Key="Gold" Color="#EAC283"/>
+  <SolidColorBrush x:Key="Muted" Color="#ADBAC0"/>
+  <Style TargetType="TextBox">
+   <Setter Property="Height" Value="40"/><Setter Property="Padding" Value="12,0"/>
+   <Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="FontSize" Value="15"/>
+   <Setter Property="Background" Value="#0D1114"/><Setter Property="Foreground" Value="#F1F3F4"/>
+   <Setter Property="CaretBrush" Value="#EAC283"/><Setter Property="BorderBrush" Value="#48535B"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="TextBox">
+     <Border x:Name="box" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="4">
+      <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"/>
+     </Border>
+     <ControlTemplate.Triggers><Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="#EAC283"/></Trigger></ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="#263139"/><Setter Property="Foreground" Value="#F1F0E9"/>
+   <Setter Property="Padding" Value="15,9"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="surface" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"
+            CornerRadius="4" BorderThickness="1" BorderBrush="Transparent">
+     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="surface" Property="BorderBrush" Value="#F4DEB5"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="surface" Property="BorderBrush" Value="#FFFFFF"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="surface" Property="Opacity" Value="0.73"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="surface" Property="Opacity" Value="0.45"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="link" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="Padding" Value="4,3"/><Setter Property="Foreground" Value="{StaticResource Gold}"/>
+    <Setter Property="Background" Value="Transparent"/><Setter Property="FontSize" Value="13"/>
+  </Style>
+  <Style x:Key="primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="Background" Value="{StaticResource Gold}"/><Setter Property="Foreground" Value="#142026"/>
+    <Setter Property="Padding" Value="22,11"/><Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+  <Style TargetType="CheckBox">
+    <Setter Property="Foreground" Value="#E1E7E9"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Padding" Value="8,0,0,0"/><Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+     <StackPanel Orientation="Horizontal">
+      <Border x:Name="check" Width="17" Height="17" Background="#0D1114" BorderBrush="#78868D" BorderThickness="1" CornerRadius="3">
+       <Path x:Name="tick" Data="M 0,4 L 4,8 L 11,0" HorizontalAlignment="Center" VerticalAlignment="Center" StrokeThickness="2" Stroke="#13191E" Visibility="Hidden"/>
+      </Border>
+      <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center"/>
+     </StackPanel>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsChecked" Value="True"><Setter TargetName="check" Property="Background" Value="#EAC283"/><Setter TargetName="tick" Property="Visibility" Value="Visible"/></Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="check" Property="BorderBrush" Value="White"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+  <StackPanel x:Name="Body" Background="#11171B">
+   <Grid Height="92" ClipToBounds="True">
+    <Grid.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0.2">
+     <GradientStop Color="#1A252B" Offset="0"/><GradientStop Color="#1F2C31" Offset=".65"/><GradientStop Color="#141D22" Offset="1"/>
+    </LinearGradientBrush></Grid.Background>
+    <Canvas Width="220" Height="92" HorizontalAlignment="Right" Margin="0,0,90,0" Opacity=".6" IsHitTestVisible="False">
+     <Path Stroke="#8C7959" Data="M 12,46 H 212 M 112,-50 V 145 M 39,119 L185,-27 M39,-27 L185,119" Opacity=".52"/>
+     <Ellipse Width="148" Height="148" Canvas.Top="-28" Canvas.Left="38" Stroke="#706044"/>
+     <Ellipse Width="138" Height="138" Canvas.Top="-23" Canvas.Left="43" Stroke="#A08660" StrokeDashArray="1 4"/>
+     <Ellipse Width="74" Height="74" Canvas.Top="9" Canvas.Left="75" Stroke="#9E8058"/>
+     <Path Stroke="#EAC283" Data="M112,-4 L135,46 L112,96 L89,46 Z M112,17 L123,46 L112,75 L101,46 Z M71,46 L112,33 L153,46 L112,59 Z"/>
+     <Path Fill="#F5CB83" Data="M112,36 L117,46 L112,56 L107,46 Z"/>
+    </Canvas>
+    <StackPanel Margin="30,0" VerticalAlignment="Center" HorizontalAlignment="Left">
+     <TextBlock FontFamily="Georgia" FontSize="27" Text="DS3 GameHub Co-op"/>
+     <TextBlock Margin="1,7,0,0" FontFamily="Consolas" Foreground="{StaticResource Gold}" Text="WINDOWS  /  ANDROID     v0.2.0" FontSize="13"/>
+    </StackPanel>
+    <Button x:Name="Language" Style="{StaticResource link}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,26,0"/>
+   </Grid>
+   <StackPanel x:Name="Setup" Margin="30,18,30,0">
+    <DockPanel>
+     <Button x:Name="Nexus" DockPanel.Dock="Right" Style="{StaticResource link}"/>
+     <TextBlock x:Name="ModLabel" VerticalAlignment="Center" FontWeight="SemiBold"/>
+    </DockPanel>
+    <DockPanel Margin="0,6,0,0">
+     <Button DockPanel.Dock="Right" x:Name="PickMod" Margin="8,0,0,0" MinWidth="100"/>
+     <TextBox x:Name="Archive" IsReadOnly="True" IsTabStop="False" AllowDrop="False"/>
+    </DockPanel>
+    <DockPanel Margin="0,13,0,0">
+     <Button DockPanel.Dock="Right" x:Name="ClearGame" Style="{StaticResource link}" Visibility="Hidden"/>
+     <TextBlock x:Name="GameLabel" VerticalAlignment="Center" FontWeight="SemiBold"/>
+    </DockPanel>
+    <DockPanel Margin="0,5,0,0">
+     <Button DockPanel.Dock="Right" x:Name="PickGame" Margin="8,0,0,0" MinWidth="100"/>
+     <TextBox x:Name="Game" IsReadOnly="True" IsTabStop="False"/>
+    </DockPanel>
+    <TextBlock x:Name="GameHint" Foreground="{StaticResource Muted}" FontSize="13" Margin="0,6,0,0" TextWrapping="Wrap"/>
+    <Grid Margin="0,19,0,0">
+     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="24"/><ColumnDefinition/></Grid.ColumnDefinitions>
+     <StackPanel>
+      <DockPanel><TextBlock DockPanel.Dock="Right" x:Name="Auto" Foreground="#90CDB3" FontSize="13"/>
+       <TextBlock x:Name="PCLabel" FontWeight="SemiBold"/></DockPanel>
+      <TextBox x:Name="PC" FontFamily="Consolas" FontSize="17" Margin="0,8,0,0" MaxLength="15" AutomationProperties.Name="PC IPv4"/>
+     </StackPanel>
+     <StackPanel Grid.Column="2"><TextBlock x:Name="PhoneLabel" FontWeight="SemiBold"/>
+      <TextBox x:Name="Phone" FontFamily="Consolas" FontSize="17" Margin="0,8,0,0" MaxLength="15" AutomationProperties.Name="Phone IPv4"/>
+     </StackPanel>
+    </Grid>
+    <TextBlock x:Name="NetworkHint" Foreground="{StaticResource Muted}" Margin="0,7,0,0" FontSize="13" TextWrapping="Wrap"/>
+    <Border BorderBrush="#344047" BorderThickness="0,1,0,0" Margin="0,18,0,0" Padding="0,15,0,0">
+     <StackPanel>
+      <DockPanel><Button DockPanel.Dock="Right" x:Name="Offline" Style="{StaticResource link}"/><CheckBox x:Name="Online" IsChecked="True"/></DockPanel>
+      <CheckBox x:Name="Dlc" Margin="0,10,0,0"/>
+     </StackPanel>
+    </Border>
+   </StackPanel>
+   <StackPanel x:Name="Done" Margin="30,24,30,0" Visibility="Collapsed">
+    <TextBlock x:Name="Ready" Foreground="#A6DCBD" FontWeight="SemiBold" FontSize="20"/>
+    <TextBlock x:Name="Folder" Margin="0,8,0,18" TextWrapping="Wrap" Foreground="{StaticResource Muted}"/>
+    <TextBlock x:Name="Transfer" TextWrapping="Wrap" LineHeight="24"/>
+    <Button x:Name="ShowZip" HorizontalAlignment="Left" Margin="0,12,0,21"/>
+    <TextBlock x:Name="Start" TextWrapping="Wrap" LineHeight="24"/>
+    <Button x:Name="ShowPC" HorizontalAlignment="Left" Margin="0,12,0,8"/>
+   </StackPanel>
+   <TextBlock x:Name="Status" Margin="30,17,30,12" MinHeight="22" TextWrapping="Wrap" FontSize="13" Foreground="{StaticResource Muted}" AutomationProperties.LiveSetting="Polite"/>
+   <Border Background="#192227" Padding="26,14,30,14">
+    <DockPanel>
+     <Button x:Name="Make" DockPanel.Dock="Right" Style="{StaticResource primary}" IsDefault="True" MinWidth="170"/>
+     <StackPanel Orientation="Horizontal">
+      <Button x:Name="Help" Style="{StaticResource link}" Margin="0,0,16,0"/>
+      <Button x:Name="Recent" Style="{StaticResource link}"/>
+     </StackPanel>
+    </DockPanel>
+   </Border>
+  </StackPanel>
+ </ScrollViewer>
+</Window>

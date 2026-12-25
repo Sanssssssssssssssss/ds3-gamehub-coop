@@ -1,6 +1,7 @@
 # Local inputs and generated overlays
 parts/
 Pair-*/
+Pair.partial-*/
 pairs/
 *.partial-*/
 Game/

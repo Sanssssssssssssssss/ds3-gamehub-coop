@@ -8,12 +8,15 @@ $dist=$ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($O
 $null=[IO.Directory]::CreateDirectory($dist)
 $name='DS3-GameHub-Coop-win-x64.zip'
 $file=Join-Path $dist $name
-if ((Test-Path -LiteralPath $file) -or (Test-Path -LiteralPath (Join-Path $dist 'SHA256SUMS'))) {throw 'Choose an empty output directory for this build.'}
+$app=Join-Path $dist 'DS3Coop.exe'
+if ((Test-Path -LiteralPath $file) -or (Test-Path -LiteralPath $app) -or (Test-Path -LiteralPath (Join-Path $dist 'SHA256SUMS'))) {throw 'Choose an empty output directory for this build.'}
 $items=@(
     'LICENSE','THIRD_PARTY.md','README.md','README.en.md','CHANGELOG.md','CONTRIBUTING.md',
     'Prepare.ps1','Test-Pair.ps1','parts.csv','tools/Kit.ps1','tools/Package.ps1','tests/Offline.ps1',
     'templates/settings.ini','templates/steam_interfaces.txt','src/Build.ps1','src/StartGame.cpp',
     'src/SeamlessInit.cpp','src/build/ds3sc_launcher.exe','src/build/SeamlessInit.asi','src/build/SHA256SUMS',
+    'src/Desktop/App.cs','src/Desktop/Components.cs','src/Desktop/Pair.cs','src/Desktop/GameCopy.cs',
+    'src/Desktop/Main.xaml','src/Desktop/Build.ps1','tests/Desktop.ps1','DS3Coop.exe',
     'docs/SETUP.md','docs/SETUP.en.md','docs/TROUBLESHOOTING.md','docs/VERIFICATION.md',
     'docs/assets/bridge.webp','docs/index.html','docs/site.css','docs/site.js'
 )
@@ -26,7 +29,7 @@ $tmp = $file+'.partial-'+[guid]::NewGuid().ToString('N')
 $zip = [IO.Compression.ZipFile]::Open($tmp,[IO.Compression.ZipArchiveMode]::Create)
 try {
     foreach($item in $items) {
-        $src=Get-Item -LiteralPath (Join-Path $root $item)
+        $src=if ($item -eq 'DS3Coop.exe') {Get-Item -LiteralPath "$root/src/build/DS3Coop.exe"} else {Get-Item -LiteralPath (Join-Path $root $item)}
         if ($src.Attributes -band [IO.FileAttributes]::ReparsePoint) {throw "Link in package: $item"}
         $null=[IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip,$src.FullName,$item)
     }
@@ -36,6 +39,7 @@ try {
     if ($test.Entries.Count -ne $items.Count -or (Compare-Object $items $test.Entries.FullName)) {throw 'Package entry mismatch'}
 } finally {$test.Dispose()}
 [IO.File]::Move($tmp,$file)
+[IO.File]::Copy("$root/src/build/DS3Coop.exe",$app,$false)
 $hash=Get-KitHash $file
-"$hash  $name" | Out-File -LiteralPath (Join-Path $dist 'SHA256SUMS') -Encoding ascii -NoClobber
+@("$(Get-KitHash $app)  DS3Coop.exe","$hash  $name") | Out-File -LiteralPath (Join-Path $dist 'SHA256SUMS') -Encoding ascii -NoClobber
 Write-Host "$name  SHA256 $hash"
