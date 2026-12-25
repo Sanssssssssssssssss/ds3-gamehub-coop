@@ -58,7 +58,28 @@ while ($app.View.FindName('Make').Content -eq 'Cancel' -and [DateTime]::UtcNow -
 Assert-Desktop ($app.View.FindName('Make').Content -eq 'Done') ("UI: "+$app.View.FindName('Status').Text)
 $first = $app.View.FindName('Folder').Text
 $app.View.Close()
-& "$work\Test-Pair.ps1" -Pair $first
+& "$work\Test-Pair.ps1" -Pair $first -RequireArchive
+$again = [GameHubCoop.App]::new($true,$true)
+try {
+    Assert-Desktop ($again.View.FindName('Setup').Visibility -eq 'Collapsed' -and $again.View.FindName('Folder').Text -eq $first) 'Reopening should show the same pair'
+    Assert-Desktop $again.View.FindName('ShowZip').IsEnabled 'Valid archive blocked'
+    $backup = [IO.File]::ReadAllBytes("$first\Phone.zip")
+    [IO.File]::WriteAllBytes("$first\Phone.zip",[IO.File]::ReadAllBytes("$parts\Loader.zip"))
+    $again.View.FindName('Verify').RaiseEvent([Windows.RoutedEventArgs]::new([Windows.Controls.Button]::ClickEvent))
+    Assert-Desktop (!$again.View.FindName('ShowZip').IsEnabled) 'Wrong transfer archive accepted'
+    try {& "$work\Test-Pair.ps1" -Pair $first; throw 'Damaged archive passed'} catch {
+        if ($_.Exception.Message -notmatch 'Phone\.zip') { throw }
+    }
+    [IO.File]::WriteAllBytes("$first\Phone.zip",$backup)
+    $again.View.FindName('Verify').RaiseEvent([Windows.RoutedEventArgs]::new([Windows.Controls.Button]::ClickEvent))
+    Assert-Desktop $again.View.FindName('ShowZip').IsEnabled 'Restored archive blocked'
+    $pcDll = "$first\PC\Game\SeamlessCoop\ds3sc.dll"
+    $dllBackup = [IO.File]::ReadAllBytes($pcDll)
+    New-FixtureFile $pcDll 'wrong component'
+    $again.View.FindName('Verify').RaiseEvent([Windows.RoutedEventArgs]::new([Windows.Controls.Button]::ClickEvent))
+    Assert-Desktop ($again.View.FindName('Status').Text -match 'ds3sc.dll') 'Missing diagnostic for changed PC mod'
+    [IO.File]::WriteAllBytes($pcDll,$dllBackup)
+} finally { $again.View.Close() }
 Assert-Desktop (!(Test-Path "$first\PC\Game\DarkSoulsIII.exe")) 'Unexpected game copy'
 $base = @(Get-ChildItem $first -Recurse -File | Get-FileHash | Select-Object -ExpandProperty Hash)
 foreach ($f in 'DarkSoulsIII.exe','binkw64.dll','fmod_event64.dll','fmodex64.dll','movie\intro.bik',
@@ -99,7 +120,12 @@ Assert-Refused 'new pair folder'
 $job.Output="$bin\Pair-failure"
 $job.Phone=$job.Pc
 Assert-Refused 'two different'
+$job.Phone='100.'+'64.0.1'
+Assert-Refused 'mixed'
 $job.Phone='10.0.0.11'
+$job.Mod="$parts\Loader.zip"
+Assert-Refused 'Seamless'
+$job.Mod="$parts\Seamless.zip"
 $cancel=[Threading.CancellationTokenSource]::new()
 $job.Cancel=$cancel.Token
 $job.Progress=[Action[string]]{param($message) if ($message -like 'Copying PC*') { $cancel.Cancel() }}

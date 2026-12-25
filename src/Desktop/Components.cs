@@ -153,7 +153,15 @@ namespace GameHubCoop
         internal async Task Collect(string archive, string parts, bool online)
         {
             status(en ? "Checking the mod files…" : "正在核对无缝联机文件…");
-            if (!String.IsNullOrEmpty(archive)) Import(archive, 0);
+            // A file the player explicitly chose must work on its own. Otherwise stale
+            // copies in parts could silently replace a wrong or incomplete download.
+            if (!String.IsNullOrEmpty(archive))
+            {
+                if (!File.Exists(archive) || !archive.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException(en ? "Select the original Seamless Co-op ZIP." : "请选择无缝联机原始 ZIP 文件。");
+                Import(archive, 0);
+                Require("Seamless");
+            }
             if (Directory.Exists(parts)) Import(parts, 0);
             Require("Seamless");
             foreach (string group in new[]{"Loader", "Bridge", "Goldberg"})

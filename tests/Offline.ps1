@@ -41,13 +41,19 @@ Assert-Result ((Get-Content -LiteralPath $cfg -Raw) -match 'mod_language_overrid
 Assert-Result (([IO.File]::ReadAllText("$pc/steam_settings/custom_broadcasts.txt")) -eq $opts.PhoneAddress) 'Peer direction'
 Assert-Result (([IO.File]::ReadAllText("$phone/steam_settings/custom_broadcasts.txt")) -eq $opts.PCAddress) 'Peer direction'
 Assert-Result ((Get-Content "$phone/steam_settings/DLC.txt").Count -eq 2) 'Expansion profile'
+$depots = "$phone/steam_settings/depots.txt"
+$originalDepots = [IO.File]::ReadAllBytes($depots)
+[IO.File]::WriteAllText($depots, "374321")
+Expect-Failure {& "$work/Test-Pair.ps1" -Pair "$work/demo pair"} 'depots.txt|DLC profiles'
+[IO.File]::WriteAllBytes($depots, $originalDepots)
 Check-Launcher $phone 20
 Assert-Result ((Get-Content "$phone/GameHub-check.txt" -Raw) -match 'Missing: DarkSoulsIII.exe') 'Missing game not reported'
 [IO.File]::WriteAllText("$phone/DarkSoulsIII.exe",'INERT')
 Check-Launcher $phone 0
 Expect-Failure {& $prepare @opts -OutputDirectory "$work/demo pair"} 'new output directory'
-Expect-Failure {& $prepare @opts -ExistingPC $pc -OutputDirectory "$work/bad"} 'already listed'
+Expect-Failure {& $prepare @opts -ExistingPC $pc -OutputDirectory "$work/bad" -BothDlc} 'already listed'
 $opts.PhoneAddress='10.0.0.12'
+Expect-Failure {& $prepare @opts -ExistingPC $pc -OutputDirectory "$work/bad"} 'Existing PC uses both expansions'
 $pcFiles = @(Get-ChildItem $pc -File -Recurse | Get-FileHash | Select-Object -ExpandProperty Hash)
 & $prepare @opts -ExistingPC $pc -OutputDirectory "$work/second" -BothDlc
 Assert-Result (!(Test-Path "$work/second/PC")) 'Existing PC replaced'

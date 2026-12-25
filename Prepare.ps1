@@ -61,6 +61,11 @@ if ($ExistingPC) {
     $ExistingPC = Get-KitPath $ExistingPC
     $room = Get-Room $ExistingPC
     $desktopId = Get-Player $ExistingPC
+    $previousDlc = Get-KitExpansions $ExistingPC
+    if ($previousDlc -ne $BothDlc.IsPresent) {
+        if ($previousDlc) {throw 'Existing PC uses both expansions. Confirm ownership on both devices and include -BothDlc.'}
+        throw 'Existing PC uses the base game. Omit -BothDlc.'
+    }
     foreach ($r in $records | Where-Object { $_.role -ne 'Phone' -and $_.target -match '\.(dll|exe)$' }) {
         if ((Get-KitHash (Join-Path $ExistingPC $r.target)) -ne $r.sha256) {throw "Existing PC component mismatch: $($r.target)"}
     }
@@ -81,6 +86,7 @@ $desktop = Read-NodeAddress $PCAddress 'PC'
 $android = Read-NodeAddress $PhoneAddress 'Phone'
 if ($desktop -eq $android -or $desktop -in $peers) {throw 'The PC and phone addresses must be different'}
 if ($android -in $peers) {throw 'This phone is already listed. Reuse its existing profile to keep its saves.'}
+if ($desktop.StartsWith('100.') -ne $android.StartsWith('100.')) {Write-Warning 'Mixed LAN and Tailscale ranges. Verify routing between the two addresses.'}
 $peers += $android
 if (!$OutputDirectory) { $OutputDirectory = Join-Path $PSScriptRoot ('Pair-' + (Get-Date -Format 'yyyyMMdd-HHmmss')) }
 $dest = (Get-KitPath $OutputDirectory).TrimEnd('\','/')

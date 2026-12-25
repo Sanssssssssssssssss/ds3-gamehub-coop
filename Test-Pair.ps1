@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([Parameter(Mandatory=$true)][string]$Pair, [string]$ExistingPC)
+param([Parameter(Mandatory=$true)][string]$Pair, [string]$ExistingPC, [switch]$RequireArchive)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 . (Join-Path $PSScriptRoot 'tools/Kit.ps1')
@@ -10,8 +10,9 @@ $manifest = @(Get-KitManifest $PSScriptRoot)
 foreach ($role in 'PC','Phone') {
     $folder = if ($role -eq 'PC') { $pc } else { $phone }
     $cfg = Read-KitText $folder 'SeamlessCoop/ds3sc_settings.ini'
-    if ($cfg -notmatch '(?m)^save_file_extension\s*=\s*([a-zA-Z0-9]+)\s*$') {throw "$role save extension missing"}
-    $ext = $Matches[1]
+    $extRows = [regex]::Matches($cfg,'(?m)^[ \t]*save_file_extension[ \t]*=([^\r\n]*)')
+    if ($extRows.Count -ne 1) { throw "$role needs one save extension" }
+    $ext = $extRows[0].Groups[1].Value.Trim()
     if (($role -eq 'Phone' -and $ext -cne 'm58') -or ($role -eq 'PC' -and $ext -cne 'u25')) {throw "$role save extension mismatch"}
     foreach ($r in $manifest | Where-Object { $_.role -in @($role,'Both') }) {
         $path = Join-Path $folder $r.target
@@ -22,8 +23,12 @@ foreach ($role in 'PC','Phone') {
         }
     }
     if ((Read-KitText $folder 'local_save.txt') -cne 'LANProfile') {throw "$role profile directory mismatch"}
-    if ((Read-KitText $folder 'steam_settings/steam_appid.txt') -ne '374320') {throw "$role app ID mismatch"}
+    foreach ($f in 'steam_appid.txt','steam_settings/steam_appid.txt') {
+        if ((Read-KitText $folder $f) -ne '374320') {throw "$role app ID mismatch"}
+    }
+    if ((Read-KitText $folder 'steam_settings/build_id.txt') -ne '10167187') {throw "$role build mismatch"}
 }
+if ((Get-KitExpansions $pc) -ne (Get-KitExpansions $phone)) {throw 'PC and phone DLC profiles differ'}
 if ((Get-Player $pc) -eq (Get-Player $phone)) {throw 'Local player IDs must differ'}
 if ((Get-Room $pc) -cne (Get-Room $phone)) {throw 'Room passwords do not match'}
 if ((Read-KitText $phone 'SeamlessCoop/load_order.txt') -cne 'ds3sc.dll') {throw 'Phone plugin order mismatch'}
@@ -39,4 +44,42 @@ if ($ExistingPC) {
     foreach ($address in $old) {if ($address -notin $addresses) {throw 'Previous peer missing'}}
     if ($addresses.Count -ne ($old.Count+1)) {throw 'Expected one new peer'}
 } elseif ($addresses.Count -ne 1) {throw 'Expected one phone'}
-Write-Host 'Offline checks passed: components, profiles, port, room, save extensions and peer lists.'
+if ($addresses | Where-Object {$_.StartsWith('100.') -ne $desktop.StartsWith('100.')}) {
+    Write-Warning 'Mixed LAN and Tailscale ranges. Check the route to the peer.'
+}
+
+# Only compare known relative paths. Never extract files or join an archive name to disk.
+$archivePath = Join-Path $Pair 'Phone.zip'
+if (Test-Path -LiteralPath $archivePath -PathType Leaf) {
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $expected = @{}
+    foreach ($item in Get-ChildItem -LiteralPath $phone -Recurse -Force -File) {
+        $relative = $item.FullName.Substring($phone.Length+1).Replace('\','/')
+        if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) {throw 'Link in phone output'}
+        $expected[$relative] = $item
+    }
+    try {
+        $archive = [IO.Compression.ZipFile]::OpenRead($archivePath)
+        try {
+            foreach ($entry in $archive.Entries) {
+                $item = $expected[$entry.FullName]
+                if (!$item -or $entry.Length -ne $item.Length -or
+                    $entry.FullName -cne $item.FullName.Substring($phone.Length+1).Replace('\','/')) {
+                    throw 'Unexpected path, duplicate or length mismatch'
+                }
+                $stream = $entry.Open()
+                try {
+                    # Windows PowerShell does not always return a hash for an empty stream.
+                    if ($entry.Length -gt 0 -and (Get-FileHash -InputStream $stream -Algorithm SHA256).Hash -ne (Get-KitHash $item.FullName)) {
+                        throw 'File content differs'
+                    }
+                } finally { $stream.Dispose() }
+                $expected.Remove($entry.FullName)
+            }
+            if ($expected.Count) {throw 'Missing phone files'}
+        } finally { $archive.Dispose() }
+    } catch {throw 'Phone.zip cannot be read or differs from Phone/Game. Do not send this archive.'}
+    Write-Host 'Phone.zip matches Phone/Game.'
+} elseif ($RequireArchive) {throw 'Phone.zip is missing.'}
+else {Write-Host 'Folder check only. No Phone.zip present.'}
+Write-Host 'Offline folder checks passed. Network connectivity and game launch were not tested.'

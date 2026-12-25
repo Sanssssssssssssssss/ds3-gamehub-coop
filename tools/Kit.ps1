@@ -24,6 +24,13 @@ function Read-KitText([string]$Dir,[string]$Rel) {
 function Get-KitHash([string]$File) {
     return (Get-FileHash -LiteralPath $File -Algorithm SHA256).Hash
 }
+function Get-KitExpansions([string]$Directory) {
+    $depots = (Read-KitText $Directory 'steam_settings/depots.txt').Replace("`r`n","`n")
+    $dlc = (Read-KitText $Directory 'steam_settings/DLC.txt').Replace("`r`n","`n")
+    if ($depots -ceq '374321' -and !$dlc) { return $false }
+    if ($depots -ceq "374321`n506970`n506971" -and $dlc -ceq "506970=Ashes of Ariandel`n506971=The Ringed City") { return $true }
+    throw 'DLC.txt or depots.txt does not match a supported profile.'
+}
 function Get-Room([string]$Dir) {
     $cfg = Read-KitText $Dir 'SeamlessCoop/ds3sc_settings.ini'
     $match = [regex]::Matches($cfg,'(?m)^cooppassword[ \t]*=[ \t]*([A-Za-z0-9_-]+)[ \t]*\r?$')
