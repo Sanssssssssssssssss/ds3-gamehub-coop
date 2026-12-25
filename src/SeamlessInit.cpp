@@ -61,6 +61,10 @@ DWORD WINAPI Start(void* module) {
     Record("d3d11 loaded", GetModuleHandleW(L"d3d11.dll") != nullptr);
     wchar_t plugin[MAX_PATH];
     swprintf_s(plugin, L"%lsSeamlessCoop\\ds3sc.dll", directory);
+    if (GetFileAttributesW(plugin) == INVALID_FILE_ATTRIBUTES) {
+        Record("ds3sc.dll unavailable", GetLastError());
+        return 5;
+    }
     auto lib = LoadLibraryW(plugin);
     if (!lib) {
         Record("LoadLibrary failed", GetLastError());
@@ -79,6 +83,10 @@ DWORD WINAPI Start(void* module) {
     const bool ok = init(&connector, &extension);
     Record("modengine_ext_init returned", ok);
     Record("extension present", extension != nullptr);
+    if (!ok || !extension) {
+        Record("initialization incomplete");
+        return 7;
+    }
     Sleep(8000);
     Record("process alive after init");
     return 0;

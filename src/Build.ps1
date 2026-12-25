@@ -8,10 +8,13 @@ Push-Location -LiteralPath $out
 try {
     $env:TMP = $env:TEMP = $out
     if ((Get-Command cl.exe).Source -notmatch '\\x64\\cl\.exe$') {throw 'Select an x64 target compiler.'}
-    cl.exe /nologo /O2 /W4 /EHsc /utf-8 /MT /std:c++17 /LD ..\SeamlessInit.cpp /link /OUT:SeamlessInit.asi
+    cl.exe /nologo /O2 /W4 /EHsc /utf-8 /MT /std:c++17 /LD ..\SeamlessInit.cpp /link /Brepro /OUT:SeamlessInit.asi
     if ($LASTEXITCODE) { throw 'ASI build failed' }
-    cl.exe /nologo /O2 /W4 /EHsc /utf-8 /MT /std:c++17 /DTEST_DXVK_LOG ..\StartGame.cpp /link /SUBSYSTEM:WINDOWS /OUT:ds3sc_launcher.exe
+    cl.exe /nologo /O2 /W4 /EHsc /utf-8 /MT /std:c++17 /DTEST_DXVK_LOG ..\StartGame.cpp /link /Brepro /SUBSYSTEM:WINDOWS /OUT:ds3sc_launcher.exe
     if ($LASTEXITCODE) { throw 'Starter build failed' }
+    Get-FileHash -LiteralPath 'SeamlessInit.asi','ds3sc_launcher.exe' -Algorithm SHA256 |
+        ForEach-Object { '{0}  {1}' -f $_.Hash,(Split-Path -Leaf $_.Path) } |
+        Set-Content -LiteralPath 'SHA256SUMS' -Encoding Ascii
 } finally {
     $env:TEMP = $oldTemp
     $env:TMP = $oldTmp
