@@ -1,45 +1,50 @@
-# DS3 GameHub Co-op
+# DS3 GameHub&nbsp;Co-op
 
-[简体中文](README.md) · [Setup guide](docs/SETUP.en.md) · [Troubleshooting](docs/TROUBLESHOOTING.md#english) · [Changelog](CHANGELOG.md) · [Two Windows PCs](https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/README.en.md)
+[简体中文](README.md) · [Manual](docs/SETUP.en.md) · [Illustrated guide](https://sanssssssssssssssss.github.io/ds3-gamehub-coop/?lang=en) · [Troubleshooting](docs/TROUBLESHOOTING.md#english) · [Two Windows PCs](https://github.com/Sanssssssssssssssss/ds3-lan-coop/blob/main/README.en.md)
 
-Host Dark Souls III in GameHub on Android and join from Windows with Seamless Co-op. Play on the same LAN or connect over Tailscale.
+Host Dark Souls III in GameHub on Android and join from Windows. The PC player sets up both profiles. On Android, send your IPv4 address to the PC player, then follow the [phone instructions](https://sanssssssssssssssss.github.io/ds3-gamehub-coop/?lang=en&role=phone#play) when you receive `Phone.zip`.
 
-**[Download DS3Coop.exe](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/DS3Coop.exe)** · [Get Seamless Co-op 0.1.1](https://www.nexusmods.com/darksouls3/mods/1895?tab=files) · [Send the Android instructions to your friend](https://sanssssssssssssssss.github.io/ds3-gamehub-coop/?lang=en&role=phone#play)
+**[Download DS3Coop.exe](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/DS3Coop.exe)** · [Get Seamless Co-op 0.1.1](https://www.nexusmods.com/darksouls3/mods/1895?tab=files) · [Checksums](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/SHA256SUMS)
 
-Already played together? Keep using your original `ds3sc_launcher.exe` files. To update the utility, put it next to your existing `Pair-…` folder. **Creating another pair assigns new player IDs and a new password.**
+<img src="docs/assets/transfer.svg" width="100%" alt="Android sends its IPv4 address to the PC player, who sends Phone.zip back privately.">
+
+**Played together before?** Use the same launchers and GameHub container. Creating another pair changes both player IDs and the password. [Change an address](docs/SETUP.en.md#address) · [Find a character](docs/TROUBLESHOOTING.md#saves-en)
 
 ## Prepare both profiles on Windows
 
-Each player needs a licensed copy that reaches the title screen. Check for **App Ver. 1.15.2 / Regulation Ver. 1.35** on both devices. Quit, then back up your saves and the game folder on Android.
+Start each licensed copy once. Look for **App Ver. 1.15.2** and **Regulation Ver. 1.35** on both title screens. Quit, then back up both saves and the Android game folder.
 
-1. Put `DS3Coop.exe` and the Seamless ZIP in a new folder outside the game. Open the app. If the ZIP is missing from the window, drop it in.
-2. Click **Use detected game** or drop in the Steam copy of `DarkSoulsIII.exe`. Set aside 28 GB. [Skip this if you already have a copy](docs/SETUP.en.md#existing).
-3. Enter both LAN IPv4 addresses. For remote play use both Tailscale addresses. Check the DLC option and click **Create pair**.
-4. Click **Show Phone.zip**. Send only that file to the Android player in private. It contains the room password and the PC address.
+1. Place both downloads in a new folder outside the game. Open `DS3Coop.exe`. If the original mod ZIP did not appear, drop it into the window.
+2. Click **Use detected game** for a separate copy. If the button is missing, use **Select game…** to pick the original Steam `DarkSoulsIII.exe`. Set aside **28 GB**. If you already have a separate copy, [leave the field blank](docs/SETUP.en.md#existing).
+3. Use two LAN addresses on the same network or [two Tailscale addresses](docs/SETUP.en.md#network) across networks. Check the suggested PC address. Select DLC only if both players own and installed both expansions.
+4. Click **Create pair**, then **Show Phone.zip**. Send only `Phone.zip` privately to the Android player. It contains the room password and a private address.
 
 <details>
-<summary>Windows screenshot and requirements</summary>
+<summary>See the Windows app and download requirements</summary>
 
-<img src="docs/assets/setup-en.png" width="600" alt="Example LAN addresses with the optional game copy left blank.">
+<img src="docs/assets/setup-en.png" width="580" alt="Steam game detected but copying is optional. Replace the sample addresses with yours.">
 
-Requires Windows x64 and .NET Framework 4.8. The executable is unsigned. Check [SHA256SUMS](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/releases/latest/download/SHA256SUMS). The first run fetches about 20 MB from GitHub and GitLab. [Offline setup](docs/SETUP.en.md#offline)
+Windows x64 and .NET Framework 4.8. The app is unsigned. The first run downloads about 20 MB of components. [Offline setup](docs/SETUP.en.md#offline)
 
 </details>
 
-## Host on Android and join from Windows
+## Start the game
 
-**Android** — Extract `Phone.zip` beside `DarkSoulsIII.exe`. In your existing GameHub container, select `ds3sc_launcher.exe` and set `dinput` and `dinput8` to prefer Native. [Check the folder layout](docs/SETUP.en.md#android)
+**Android**　Extract the contents of `Phone.zip` beside `DarkSoulsIII.exe`. Edit the existing GameHub entry. Select `ds3sc_launcher.exe` and set both `dinput` and `dinput8` to prefer Native. [Check the folder layout](docs/SETUP.en.md#android)
 
-**Windows** — Sign in to Steam. Run `ds3sc_launcher.exe` from the separate PC copy. The two launchers share a name but have different contents.
+**Windows**　Sign in to Steam, then click **Open PC folder**. If you left **Copy the PC game** blank, copy everything in this folder next to `DarkSoulsIII.exe` in your separate copy. Run `ds3sc_launcher.exe` from the separate game copy. The Android launcher has the same name but different contents. Keep each launcher on its own device.
 
-Look for **Seamless Co-op v0.1.1** on both title screens. Rest at the first bonfire in the Cemetery of Ash with a new character. Use the purple **Crystalline Pendant** on Android, then the grey **Stone Pendant** on Windows.
+## Meet at a bonfire
 
-## Troubleshooting
+Look for **Seamless Co-op v0.1.1** on both title screens. With a new character, rest at the first bonfire in the Cemetery of Ash.
 
-[Vanilla title or missing host](docs/TROUBLESHOOTING.md#english) · [Reuse characters or change an address](docs/SETUP.en.md#add-phone) · [Restore the original game](docs/SETUP.en.md#restore)
+| Order | Device | Use this item |
+| --- | --- | --- |
+| Host first | Android | Purple **Crystalline Pendant** |
+| Then join | Windows | Grey **Stone Pendant** |
 
-Back up your `.u25` saves on PC and `.m58` saves on Android. Keep your `LANProfile` folders and GameHub container. Keep co-op saves off the official servers.
+[Vanilla title](docs/TROUBLESHOOTING.md#title-en) · [Missing room](docs/TROUBLESHOOTING.md#room-en) · [Backups and removal](docs/SETUP.en.md#restore)
 
-The original adapter was tested with an OPPO Find N2 host for in-game sync and a Xiaomi 17 Pro Max host for lobby membership. Checks on the new utility cover files and settings only. [Test results](docs/VERIFICATION.md#english)
+Players confirmed movement on an OPPO Find N2 and two lobby members on a Xiaomi 17 Pro Max with the original adapter. The current tool has passed file and configuration checks. A fresh phone session is pending. [Test results](docs/VERIFICATION.md#english)
 
-[GameHub branch](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/tree/mod/gamehub/src) · [Build and test](CONTRIBUTING.md) · [MIT](LICENSE) · [Third-party components](THIRD_PARTY.md)
+[Adapter source](https://github.com/Sanssssssssssssssss/ds3-gamehub-coop/tree/mod/gamehub/src) · [Build](CONTRIBUTING.md) · [Dependencies](THIRD_PARTY.md) · [Changelog](CHANGELOG.md) · [MIT](LICENSE)

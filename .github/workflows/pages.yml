@@ -30,7 +30,9 @@ jobs:
         run: |
           mkdir -p _site/assets
           cp docs/index.html docs/site.css docs/site.js _site/
-          cp docs/assets/setup-zh.png docs/assets/setup-en.png _site/assets/
+          cp docs/assets/{setup-zh.png,setup-en.png,ready-zh.png,ready-en.png,transfer.svg} _site/assets/
+          (cd _site && zip -q -r ../guide.zip index.html site.css site.js assets)
+          mv guide.zip _site/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

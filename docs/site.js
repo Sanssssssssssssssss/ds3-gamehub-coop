@@ -1,71 +1,97 @@
-const $ = selector => document.querySelector(selector)
-const params = new URLSearchParams(location.search)
-let english = params.get('lang') === 'en'
-let role = params.get('role') === 'phone' ? 'phone' : 'pc'
-const items = document.querySelectorAll('[data-en]')
-for (const item of items) {
-  item.dataset.zh = item.textContent
-  if (item.dataset.hrefEn) item.dataset.hrefZh = item.href
-}
-function render() {
-  clearTimeout(timer)
-  $('#pcIntro').hidden = role !== 'pc'
-  $('#phoneIntro').hidden = role !== 'phone'
-  document.documentElement.lang = english ? 'en' : 'zh-CN'
-  document.title = 'DS3 GameHub Co-op · ' + (english ? 'Setup guide' : '安装指南')
-  $('#lang').textContent = english ? '简体中文' : 'English'
-  $('#feedback').textContent = ''
-  for (const item of items) {
-    item.textContent = english ? item.dataset.en : item.dataset.zh
-    if (item.dataset.hrefEn) item.href = english ? item.dataset.hrefEn : item.dataset.hrefZh
-  }
-  $('#screen').src = english ? './assets/setup-en.png' : './assets/setup-zh.png'
-  $('#screen').alt = english ? 'Windows app with example LAN addresses' : '电脑配对界面，使用示例内网地址'
-  $('#screenLink').href = $('#screen').src
-  for (const toggle of document.querySelectorAll('[data-panel]')) {
-    const active = toggle.dataset.panel === role
-    toggle.setAttribute('aria-pressed', String(active))
-    document.getElementById(toggle.dataset.panel).hidden = !active
-  }
-}
-function update() {
-  const picker = document.querySelector('.picker')
-  const before = picker.getBoundingClientRect().top
-  render()
-  if (before < 80) window.scrollBy(0, picker.getBoundingClientRect().top - before)
-  if (location.protocol === 'file:') return
-  const url = new URL(location.href)
-  url.searchParams.set('lang', english ? 'en' : 'zh')
-  url.searchParams.set('role', role)
-  history.replaceState(null, '', url)
-}
-$('#lang').onclick = () => { english = !english; update() }
-for (const toggle of document.querySelectorAll('[data-panel]')) {
-  toggle.onclick = () => { role = toggle.dataset.panel; update() }
-}
+'use strict'
+
+const one = selector => document.querySelector(selector)
+const all = selector => [...document.querySelectorAll(selector)]
+const query = new URLSearchParams(location.search)
+const peer = one('main').dataset.peer
+const online = ['https:', 'http:'].includes(location.protocol)
+const roles = all('[data-role]').map(button => button.dataset.role)
+const modes = all('[data-mode]').map(button => button.dataset.mode)
+let english = query.get('lang') === 'en'
+let role = roles.includes(query.get('role')) ? query.get('role') : roles[0]
+let network = modes.includes(query.get('net')) ? query.get('net') : 'lan'
 let timer
-async function copy(value) {
-  const info = $('#feedback')
-  clearTimeout(timer)
-  try {
-    await navigator.clipboard.writeText(value)
-    info.textContent = english ? 'Copied' : '已复制'
-    timer = setTimeout(() => { info.textContent = '' }, 2300)
-  } catch {
-    window.prompt(english ? 'Copy this text' : '请复制以下内容', value)
+
+// Only these three choices belong in a shared link.
+function guideLink(target) {
+  const url = new URL(location.pathname, location.origin)
+  url.searchParams.set('role', target)
+  url.searchParams.set('net', network)
+  if (english) url.searchParams.set('lang', 'en')
+  url.hash = 'play'
+  return url
+}
+
+const labels = all('[data-en]').map(element => ({
+  element, text: element.textContent, href: element.getAttribute('href')
+}))
+const images = all('[data-shot]').map(image => ({ image, alt: image.alt }))
+
+function render(updateAddress = false) {
+  if (network === 'local' && role !== 'host') network = 'lan'
+  document.documentElement.lang = english ? 'en' : 'zh-CN'
+  document.title = one('h1').textContent + (english ? ' · Setup guide' : ' · 联机指南')
+  one('#lang').textContent = english ? '简体中文' : 'English'
+  one('#offline').hidden = !online
+
+  for (const { element, text, href } of labels) {
+    element.textContent = english ? element.dataset.en : text
+    if (element.dataset.hrefEn) element.href = english ? element.dataset.hrefEn : href
+  }
+  for (const { image, alt } of images) {
+    image.alt = english ? image.dataset.altEn : alt
+    image.src = './assets/' + image.dataset.shot + (english ? '-en.png' : '-zh.png')
+    image.parentElement.setAttribute('aria-label', (english ? 'Enlarge · ' : '放大 · ') + image.alt)
+  }
+  for (const button of all('[data-role]')) button.setAttribute('aria-pressed', button.dataset.role === role)
+  for (const button of all('[data-mode]')) button.setAttribute('aria-pressed', button.dataset.mode === network)
+  for (const section of all('[data-for]')) section.hidden = section.dataset.for !== role
+  for (const part of all('[data-net]')) part.hidden = !part.dataset.net.split(' ').includes(network)
+  for (const part of all('[data-skip-local]')) part.hidden = network === 'local'
+
+  if (online && updateAddress) {
+    const url = guideLink(role)
+    url.hash = location.hash
+    history.replaceState(null, '', url)
   }
 }
-$('#copy').onclick = () => copy('ds3sc_launcher.exe')
-$('#share').onclick = () => copy('https://sanssssssssssssssss.github.io/ds3-gamehub-coop/?lang=' + (english ? 'en' : 'zh') + '&role=phone#play')
-function zoom() {
-  $('#preview').src = $('#screen').src
-  $('#preview').alt = $('#screen').alt
-  $('#viewer').showModal()
+
+one('#lang').onclick = () => { english = !english; render(true) }
+for (const button of all('[data-role]')) {
+  button.onclick = () => { role = button.dataset.role; render(true) }
 }
-if ($('#viewer').showModal) $('#zoom').onclick = zoom
-else $('#zoom').hidden = true
-$('#screenLink').onclick = event => {
-  if ($('#viewer').showModal) { event.preventDefault(); zoom() }
+for (const button of all('[data-mode]')) {
+  button.onclick = () => { network = button.dataset.mode; render(true) }
 }
-$('#viewer').onclick = e => { if (e.target === $('#viewer')) $('#viewer').close() }
+
+for (const button of all('[data-copy]')) {
+  if (!online && button.dataset.copy === 'guide') button.hidden = true
+  button.onclick = async () => {
+    const value = button.dataset.copy === 'guide' ? guideLink(peer).href : 'ds3sc_launcher.exe'
+    try {
+      await navigator.clipboard.writeText(value)
+      clearTimeout(timer)
+      one('#feedback').textContent = english ? 'Copied' : '已复制'
+      timer = setTimeout(() => { one('#feedback').textContent = '' }, 2000)
+    } catch {
+      window.prompt(english ? 'Copy this text' : '复制以下内容', value)
+    }
+  }
+}
+
+const viewer = one('#viewer')
+for (const button of all('.zoom')) {
+  button.onclick = () => {
+    const source = button.querySelector('img')
+    if (!viewer.showModal) {
+      window.open(source.src, '_blank', 'noopener')
+      return
+    }
+    const preview = viewer.querySelector('img')
+    preview.src = source.src
+    preview.alt = source.alt
+    viewer.showModal()
+  }
+}
+viewer.onclick = event => { if (event.target === viewer) viewer.close() }
 render()

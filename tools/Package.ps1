@@ -19,6 +19,7 @@ $items=@(
     'src/Desktop/Main.xaml','src/Desktop/Build.ps1','tests/Desktop.ps1','DS3Coop.exe',
     'docs/SETUP.md','docs/SETUP.en.md','docs/TROUBLESHOOTING.md','docs/VERIFICATION.md',
     'docs/assets/setup-zh.png','docs/assets/setup-en.png',
+    'docs/assets/ready-zh.png','docs/assets/ready-en.png','docs/assets/transfer.svg',
     'docs/index.html','docs/site.css','docs/site.js'
 )
 . (Join-Path $root 'tools/Kit.ps1')
